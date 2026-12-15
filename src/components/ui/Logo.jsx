@@ -8,7 +8,7 @@ export function Logo({ inverted = false }) {
   return (
     <span className="inline-flex items-center gap-2.5">
       <svg viewBox="0 0 40 40" width="36" height="36" className="h-9 w-9 shrink-0" aria-hidden="true" focusable="false">
-        <rect x="2" y="2" width="36" height="36" rx="7" fill="#B84A24" />
+        <rect x="2" y="2" width="36" height="36" rx="7" fill="#CF2A2A" />
         <rect
           x="5.5"
           y="5.5"
@@ -28,7 +28,7 @@ export function Logo({ inverted = false }) {
           strokeLinejoin="round"
         />
       </svg>
-      <span className={`font-serif text-2xl font-semibold tracking-tight ${inverted ? 'text-cream' : 'text-ink'}`}>
+      <span className={`font-display text-2xl font-semibold tracking-tight ${inverted ? 'text-cream' : 'text-ink'}`}>
         Marlowby
       </span>
     </span>

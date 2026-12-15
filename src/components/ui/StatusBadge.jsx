@@ -1,7 +1,7 @@
 const STYLES = {
   past: { label: 'Shipped', className: 'bg-white text-ink' },
-  current: { label: 'Now Shipping', className: 'bg-terracotta text-white' },
-  upcoming: { label: 'Upcoming', className: 'bg-sage text-cream' },
+  current: { label: 'Now Shipping', className: 'bg-tomato text-white' },
+  upcoming: { label: 'Upcoming', className: 'bg-leaf text-cream' },
 };
 
 /** Small pill showing whether a city box is past, current, or upcoming. */

@@ -1,5 +1,9 @@
 import { HeartHandshake, Leaf, Store } from 'lucide-react';
+import { CountUp } from './ui/CountUp.jsx';
+import { Reveal } from './ui/Reveal.jsx';
+import { ScrollDraw } from './ui/ScrollDraw.jsx';
 import { SectionHeading } from './ui/SectionHeading.jsx';
+import { Shape } from './ui/Shapes.jsx';
 
 const PILLARS = [
   {
@@ -7,31 +11,36 @@ const PILLARS = [
     title: 'Keep Dollars on Main Street',
     description:
       'We only partner with independent, locally owned businesses: no chains and no white-label goods. Makers set their own wholesale price, and we pay them within 15 days.',
+    tile: 'bg-sunny text-ink',
   },
   {
     icon: Leaf,
     title: 'Ethical, Small-Batch Sourcing',
     description:
       'Every product is made in the city we feature, in small batches, with local ingredients and materials wherever possible. Boxes ship in recyclable, plastic-free packaging.',
+    tile: 'bg-leaf text-white',
   },
   {
     icon: HeartHandshake,
     title: '5% Back to Neighborhoods',
     description:
       'Five percent of every box funds neighborhood arts programs and micro-grants for first-time small-business owners in that month’s city.',
+    tile: 'bg-tomato text-white',
   },
 ];
 
+/** Impact metrics. Each number counts up from 0 when it scrolls into view. */
 const METRICS = [
-  { value: '120+', label: 'Small Businesses Partnered' },
-  { value: '24', label: 'U.S. Cities Explored' },
-  { value: '$45K+', label: 'Reinvested in Local Communities' },
+  { value: 120, format: (n) => `${Math.round(n)}+`, label: 'Small Businesses Partnered', color: 'text-tomato' },
+  { value: 24, format: (n) => `${Math.round(n)}`, label: 'U.S. Cities Explored', color: 'text-leaf' },
+  { value: 45, format: (n) => `$${Math.round(n)}K+`, label: 'Reinvested in Local Communities', color: 'text-ink' },
 ];
 
 export function AboutMission() {
   return (
-    <section id="mission" aria-labelledby="mission-heading" className="on-dark relative overflow-hidden bg-ink py-20 text-cream sm:py-28">
-      <div className="pointer-events-none absolute -top-40 right-0 h-96 w-96 rounded-full bg-terracotta/20 blur-3xl" aria-hidden="true" />
+    <section id="mission" aria-labelledby="mission-heading" className="bg-dots-light on-dark relative overflow-hidden bg-tomato py-20 text-white sm:py-28">
+      <Shape type="half" drift className="absolute -top-4 right-10 h-24 w-36 rotate-180 text-sunny" />
+      <Shape type="ring" drift delay={1.8} className="absolute bottom-24 -left-12 h-36 w-36 text-white/25" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-8">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
@@ -39,14 +48,15 @@ export function AboutMission() {
             id="mission-heading"
             align="left"
             inverted
+            tone="sunny"
             eyebrow="Our Mission"
             title={
               <>
-                Small businesses make a city <em className="font-medium text-terracotta-light">feel like home</em>
+                Small businesses make a city <span className="text-sunny">feel like home</span>
               </>
             }
           />
-          <div className="space-y-5 text-lg leading-relaxed text-cream/85">
+          <Reveal delay={120} className="space-y-5 text-lg leading-relaxed font-medium text-white">
             <p>
               Marlowby started on a road trip. Our founders kept finding the best parts of every city in places that
               were easy to miss: a roaster behind a laundromat, a potter in a converted garage, a bakery that’s used the
@@ -57,28 +67,39 @@ export function AboutMission() {
               every Marlowby box is a love letter to one city’s independent makers, and part of every purchase goes back
               into the neighborhoods that inspired it.
             </p>
-          </div>
+          </Reveal>
         </div>
 
         <ul className="mt-14 grid gap-6 md:grid-cols-3">
-          {PILLARS.map((pillar) => (
-            <li key={pillar.title} className="rounded-3xl border border-cream/15 bg-cream/5 p-7">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-terracotta text-white">
-                <pillar.icon className="h-6 w-6" aria-hidden="true" />
+          {PILLARS.map((pillar, index) => (
+            <Reveal as="li" key={pillar.title} delay={index * 110} className="card-lift rounded-[2rem] bg-white p-7 text-ink">
+              <span className={`grid h-14 w-14 place-items-center rounded-2xl transition duration-500 hover:rotate-12 ${pillar.tile}`}>
+                <pillar.icon className="h-7 w-7" aria-hidden="true" />
               </span>
-              <h3 className="mt-5 font-serif text-2xl font-semibold">{pillar.title}</h3>
-              <p className="mt-3 leading-relaxed text-cream/80">{pillar.description}</p>
-            </li>
+              <h3 className="mt-5 font-display text-2xl font-bold">{pillar.title}</h3>
+              <p className="mt-3 leading-relaxed text-ink-soft">{pillar.description}</p>
+            </Reveal>
           ))}
         </ul>
 
+        {/* A line draws itself down into the impact numbers as you scroll */}
+        <ScrollDraw
+          viewBox="0 0 40 90"
+          className="mx-auto mt-6 h-16 w-8 text-sunny"
+          strokeWidth={4}
+          d="M20 4 C 34 26, 6 48, 20 78"
+          head="M10 68 L20 80 L30 68"
+        />
+
         {/* Impact metrics. A description list pairs each number with its label for screen readers. */}
-        <dl className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-cream/15 sm:grid-cols-3">
-          {METRICS.map((metric) => (
-            <div key={metric.label} className="flex flex-col-reverse bg-sage px-6 py-10 text-center">
-              <dt className="mt-2 text-sm font-semibold tracking-wide text-cream/90 uppercase">{metric.label}</dt>
-              <dd className="font-serif text-5xl font-semibold text-cream sm:text-6xl">{metric.value}</dd>
-            </div>
+        <dl className="mt-4 grid gap-4 sm:grid-cols-3">
+          {METRICS.map((metric, index) => (
+            <Reveal key={metric.label} delay={index * 110} className="card-lift flex flex-col-reverse rounded-[2rem] bg-sunny px-6 py-9 text-center">
+              <dt className="mt-2 text-sm font-extrabold tracking-wide text-ink uppercase">{metric.label}</dt>
+              <dd className={`font-display text-6xl font-bold sm:text-7xl ${metric.color}`}>
+                <CountUp value={metric.value} format={metric.format} duration={1800} />
+              </dd>
+            </Reveal>
           ))}
         </dl>
       </div>

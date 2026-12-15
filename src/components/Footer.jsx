@@ -33,7 +33,7 @@ export function Footer({ onSubscribe }) {
 
             <details className="group mt-6 max-w-xs rounded-2xl border border-cream/20 p-4 text-sm">
               <summary className="flex cursor-pointer list-none items-center gap-2 font-semibold text-cream [&::-webkit-details-marker]:hidden">
-                <Accessibility className="h-5 w-5 shrink-0 text-terracotta-light" aria-hidden="true" />
+                <Accessibility className="h-5 w-5 shrink-0 text-sunny" aria-hidden="true" />
                 Accessibility Statement
                 <span className="ml-auto rounded-full bg-cream/10 px-2 py-0.5 text-xs">WCAG 2.1 AA</span>
               </summary>
@@ -47,7 +47,7 @@ export function Footer({ onSubscribe }) {
 
           {/* Quick links */}
           <nav aria-labelledby="footer-explore">
-            <h3 id="footer-explore" className="text-xs font-bold tracking-[0.18em] text-terracotta-light uppercase">
+            <h3 id="footer-explore" className="text-xs font-bold tracking-[0.18em] text-sunny uppercase">
               Explore
             </h3>
             <ul className="mt-4 space-y-3 text-sm">
@@ -68,7 +68,7 @@ export function Footer({ onSubscribe }) {
 
           {/* Social */}
           <div>
-            <h3 className="text-xs font-bold tracking-[0.18em] text-terracotta-light uppercase">Follow Along</h3>
+            <h3 className="text-xs font-bold tracking-[0.18em] text-sunny uppercase">Follow Along</h3>
             <ul className="mt-4 space-y-3 text-sm">
               {SOCIAL_LINKS.map((social) => (
                 <li key={social.platform}>
@@ -78,7 +78,7 @@ export function Footer({ onSubscribe }) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 text-cream/85 transition hover:text-cream hover:underline"
                   >
-                    <AtSign className="h-4 w-4 text-terracotta-light" aria-hidden="true" />
+                    <AtSign className="h-4 w-4 text-sunny" aria-hidden="true" />
                     {social.platform}
                     <span className="text-cream/70">{social.handle}</span>
                     <span className="sr-only">(opens in a new tab)</span>
@@ -86,7 +86,7 @@ export function Footer({ onSubscribe }) {
                 </li>
               ))}
               <li className="inline-flex items-center gap-2 text-cream/85">
-                <Mail className="h-4 w-4 text-terracotta-light" aria-hidden="true" />
+                <Mail className="h-4 w-4 text-sunny" aria-hidden="true" />
                 hello@marlowby.com
               </li>
             </ul>
@@ -98,8 +98,9 @@ export function Footer({ onSubscribe }) {
         <div className="mt-14 flex flex-col gap-3 border-t border-cream/15 pt-8 text-xs text-cream/75 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Marlowby. All rights reserved.</p>
           <p>
-            Marlowby is a concept brand created for a web design competition. Featured businesses and people are
-            illustrative.
+            Marlowby is a concept brand created for a web design competition. Box makers, products and quotes are
+            illustrative. “Local spots to try” are real independent businesses from OpenStreetMap, shown as
+            recommendations only.
           </p>
         </div>
       </div>
@@ -127,13 +128,13 @@ function NewsletterForm() {
 
   return (
     <div>
-      <h3 className="text-xs font-bold tracking-[0.18em] text-terracotta-light uppercase">Guess Next Month’s City</h3>
+      <h3 className="text-xs font-bold tracking-[0.18em] text-sunny uppercase">Guess Next Month’s City</h3>
       <p className="mt-4 text-sm leading-relaxed text-cream/80">
         Get city reveals, maker stories and members-only offers. Guess correctly and you’ll be entered to win a free box.
       </p>
 
       {submitted ? (
-        <p role="status" className="mt-5 flex items-start gap-3 rounded-2xl bg-sage p-4 text-sm text-cream">
+        <p role="status" className="mt-5 flex items-start gap-3 rounded-2xl bg-leaf p-4 text-sm text-cream">
           <CircleCheck className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
           <span>
             You’re on the list!{' '}
@@ -178,19 +179,19 @@ function NewsletterForm() {
                 aria-describedby={error ? 'newsletter-error' : undefined}
                 placeholder="you@example.com"
                 className={`min-w-0 flex-1 rounded-xl border-2 bg-cream/10 px-4 py-3 text-base text-cream placeholder:text-cream/60 focus:outline-none ${
-                  error ? 'border-terracotta-light' : 'border-cream/25 focus:border-cream'
+                  error ? 'border-tomato-light' : 'border-cream/25 focus:border-cream'
                 }`}
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-terracotta px-5 py-3 font-semibold text-white transition hover:bg-terracotta-dark"
+                className="btn-toy inline-flex items-center justify-center gap-2 rounded-xl bg-tomato px-5 py-3 font-semibold text-white transition hover:bg-tomato-dark"
               >
                 Sign Up
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
             {error && (
-              <p id="newsletter-error" className="mt-1.5 text-sm font-semibold text-terracotta-light">
+              <p id="newsletter-error" className="mt-1.5 text-sm font-semibold text-sunny">
                 <span aria-hidden="true">⚠ </span>
                 {error}
               </p>

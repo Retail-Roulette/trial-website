@@ -19,17 +19,53 @@ export const NAV_LINKS = [
 export function Navbar({ onSubscribe }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeHref, setActiveHref] = useState(null);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   // Traps focus inside the drawer, closes it on Escape, and returns focus to the hamburger button afterward.
   const drawerRef = useFocusTrap(menuOpen, closeMenu);
 
-  // Show a subtle shadow once the page scrolls, so the sticky bar separates from the content.
+  // On scroll: add a subtle shadow under the bar so it separates from the content.
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 8);
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    let frame = null;
+    const update = () => {
+      frame = null;
+      setScrolled(window.scrollY > 8);
+    };
+    const onScroll = () => {
+      if (frame === null) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame !== null) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  // Scroll-spy: highlight the nav link for whichever section is in the middle of the screen.
+  useEffect(() => {
+    const sections = NAV_LINKS.map((link) => document.querySelector(link.href)).filter(Boolean);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveHref(`#${entry.target.id}`);
+        });
+      },
+      // A thin band across the middle of the viewport decides which section is "current".
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    sections.forEach((section) => observer.observe(section));
+    // Clear the highlight when scrolled back up to the hero.
+    const hero = document.querySelector('#top');
+    const heroObserver = new IntersectionObserver(([entry]) => entry.isIntersecting && setActiveHref(null), {
+      rootMargin: '-45% 0px -50% 0px',
+    });
+    if (hero) heroObserver.observe(hero);
+    return () => {
+      observer.disconnect();
+      heroObserver.disconnect();
+    };
   }, []);
 
   // If the window is widened past the mobile breakpoint, close the drawer automatically.
@@ -57,21 +93,30 @@ export function Navbar({ onSubscribe }) {
         </a>
 
         {/* Desktop links */}
-        <ul className="hidden items-center gap-7 xl:flex">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} className="text-sm font-semibold text-ink-soft transition-colors hover:text-terracotta-dark">
-                {link.label}
-              </a>
-            </li>
-          ))}
+        <ul className="hidden items-center gap-1 xl:flex">
+          {NAV_LINKS.map((link) => {
+            const active = link.href === activeHref;
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  aria-current={active ? 'location' : undefined}
+                  className={`rounded-full px-3.5 py-2 text-sm font-bold transition duration-300 ${
+                    active ? 'bg-sunny text-ink' : 'text-ink-soft hover:bg-sunny-light hover:text-ink'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={onSubscribe}
-            className="hidden items-center gap-2 rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-terracotta-dark sm:inline-flex"
+            className="btn-toy hidden items-center gap-2 rounded-full bg-tomato px-5 py-2.5 text-sm font-bold text-white hover:bg-tomato-dark sm:inline-flex"
           >
             Get Your First Box
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -120,7 +165,7 @@ export function Navbar({ onSubscribe }) {
                     <a
                       href={link.href}
                       onClick={closeMenu}
-                      className="block rounded-xl px-4 py-3 font-serif text-2xl text-ink transition hover:bg-sand"
+                      className="block rounded-xl px-4 py-3 font-display text-2xl text-ink transition hover:bg-sand"
                     >
                       {link.label}
                     </a>
@@ -131,7 +176,7 @@ export function Navbar({ onSubscribe }) {
             <button
               type="button"
               onClick={handleMobileCta}
-              className="mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-terracotta px-6 py-4 font-semibold text-white transition hover:bg-terracotta-dark"
+              className="mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-tomato px-6 py-4 font-semibold text-white transition hover:bg-tomato-dark"
             >
               Get Your First Box
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

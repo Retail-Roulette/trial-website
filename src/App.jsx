@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { AboutMission } from './components/AboutMission.jsx';
-import { CityBoxExplorer } from './components/CityBoxExplorer.jsx';
+import { USMapExplorer } from './components/USMapExplorer.jsx';
 import { Footer } from './components/Footer.jsx';
 import { Hero } from './components/Hero.jsx';
 import { HowItWorks } from './components/HowItWorks.jsx';
@@ -35,7 +35,7 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <Hero />
         <HowItWorks />
-        <CityBoxExplorer onSubscribe={openDefault} />
+        <USMapExplorer onSubscribe={openDefault} />
         <MakerSpotlight />
         <PricingPlans onSelectPlan={openSubscribe} />
         <AboutMission />

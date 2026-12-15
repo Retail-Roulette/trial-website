@@ -1,10 +1,8 @@
-import { categoryLabel } from '../data/categories.js';
-import { cities } from '../data/cities.js';
-import { makers } from '../data/makers.js';
+import { cities } from '../data/citiesData.js';
 import { sanitizeText } from './validation.js';
 
 /**
- * Lowercases and strips accents so searches are forgiving: "pinon" finds "Piñon", "botanica" finds "Botánica".
+ * Lowercases and strips accents so searches are forgiving: "pinon" finds "Piñon", "cafe" finds "Café".
  * normalize('NFD') splits "ñ" into "n" + a combining tilde, and the regex removes the combining marks.
  */
 export function normalize(text) {
@@ -14,45 +12,46 @@ export function normalize(text) {
     .replace(/[̀-ͯ]/g, '');
 }
 
+/** Every piece of text a city can be found by: name, state, region, cuisine, theme, products and makers. */
+function searchableText(city) {
+  return normalize(
+    [
+      city.name,
+      city.state,
+      city.stateName,
+      city.subregion,
+      city.theme,
+      ...city.cuisines,
+      ...city.items.flatMap((item) => [item.name, item.maker]),
+      city.maker.business,
+      city.maker.founder,
+    ].join(' | '),
+  );
+}
+
+// Build the search index once when the module loads, not on every keystroke.
+const INDEX = cities.map((city) => ({ city, text: searchableText(city) }));
+
 /**
- * Filters cities, box items and makers by a keyword and a category.
- *
- * Rules:
- *   - An item matches if it is in the selected category AND the keyword appears in the item's
- *     name, maker or category, or in its city's name, state or theme ("portland" shows all Portland items).
- *   - A city is shown if at least one of its items matches.
- *   - A maker matches if they're in the selected category AND the keyword appears in their
- *     business name, founder, location, role or the item they made.
+ * Filters cities by keyword, region and cuisine. All three must match.
+ * Multi-word searches match when every word appears somewhere ("bbq texas" finds Austin).
  *
  * @param {string} rawQuery  what the user typed
- * @param {string} category  'all' | 'food' | 'art' | 'wellness'
+ * @param {string} region    a REGIONS id, or 'all'
+ * @param {string} cuisine   a CUISINES label, or 'All Cuisines'
  */
-export function searchCatalog(rawQuery, category) {
-  const query = normalize(sanitizeText(rawQuery, 60));
-  const inCategory = (itemCategory) => category === 'all' || itemCategory === category;
-  const contains = (...fields) => !query || fields.some((field) => normalize(field).includes(query));
+export function searchCities(rawQuery, region, cuisine) {
+  const words = normalize(sanitizeText(rawQuery, 60)).split(' ').filter(Boolean);
 
-  const cityResults = cities
-    .map((city) => {
-      const cityMatches = contains(city.name, city.state, city.theme);
-      const items = city.items.filter(
-        (item) => inCategory(item.category) && (cityMatches || contains(item.name, item.maker, categoryLabel(item.category))),
-      );
-      return { city, items };
-    })
-    .filter((result) => result.items.length > 0);
-
-  const makerResults = makers.filter(
-    (maker) =>
-      inCategory(maker.category) &&
-      contains(maker.business, maker.founder, maker.location, maker.role, maker.item, categoryLabel(maker.category)),
-  );
+  const results = INDEX.filter(
+    ({ city, text }) =>
+      (region === 'all' || city.region === region) &&
+      (cuisine === 'All Cuisines' || city.cuisines.includes(cuisine)) &&
+      words.every((word) => text.includes(word)),
+  ).map(({ city }) => city);
 
   return {
-    query,
-    cityResults,
-    makerResults,
-    itemCount: cityResults.reduce((total, result) => total + result.items.length, 0),
-    isFiltering: query !== '' || category !== 'all',
+    results,
+    isFiltering: words.length > 0 || region !== 'all' || cuisine !== 'All Cuisines',
   };
 }

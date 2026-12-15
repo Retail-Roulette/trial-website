@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, CircleCheck, Lock, PartyPopper } from 'lucide-react';
-import { featuredCity } from '../data/cities.js';
+import { featuredCity } from '../data/citiesData.js';
 import { billingCycles, plans } from '../data/plans.js';
 import { formatPrice, getQuote } from '../lib/pricing.js';
 import { sanitizeText, validateEmail, validateName, validateZip } from '../lib/validation.js';
@@ -112,7 +112,7 @@ export function SubscribeModal({ initialPlanId, initialCycleId, onClose }) {
         <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr]">
           {/* Left: plan + details */}
           <div className="p-6 sm:p-8">
-            <h2 id="subscribe-title" className="pr-10 font-serif text-3xl font-semibold text-ink">
+            <h2 id="subscribe-title" className="pr-10 font-display text-3xl font-semibold text-ink">
               Get your first box
             </h2>
             <p id="subscribe-description" className="mt-2 text-sm text-ink-soft">
@@ -126,8 +126,8 @@ export function SubscribeModal({ initialPlanId, initialCycleId, onClose }) {
                 {plans.map((plan) => (
                   <label
                     key={plan.id}
-                    className={`flex cursor-pointer items-center gap-3 rounded-2xl border-2 p-3 transition has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-terracotta ${
-                      plan.id === planId ? 'border-terracotta bg-white' : 'border-sand-dark bg-cream hover:border-ink/30'
+                    className={`flex cursor-pointer items-center gap-3 rounded-2xl border-2 p-3 transition has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-tomato ${
+                      plan.id === planId ? 'border-tomato bg-white' : 'border-sand-dark bg-cream hover:border-ink/30'
                     }`}
                   >
                     <input
@@ -140,7 +140,7 @@ export function SubscribeModal({ initialPlanId, initialCycleId, onClose }) {
                     />
                     <span
                       className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${
-                        plan.id === planId ? 'border-terracotta bg-terracotta text-white' : 'border-ink/30'
+                        plan.id === planId ? 'border-tomato bg-tomato text-white' : 'border-ink/30'
                       }`}
                       aria-hidden="true"
                     >
@@ -166,7 +166,7 @@ export function SubscribeModal({ initialPlanId, initialCycleId, onClose }) {
                   {billingCycles.map((cycle) => (
                     <label
                       key={cycle.id}
-                      className={`cursor-pointer rounded-full border-2 px-3.5 py-2 text-sm font-semibold transition has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-terracotta ${
+                      className={`cursor-pointer rounded-full border-2 px-3.5 py-2 text-sm font-semibold transition has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-tomato ${
                         cycle.id === cycleId ? 'border-ink bg-ink text-cream' : 'border-sand-dark text-ink-soft hover:border-ink/40'
                       }`}
                     >
@@ -185,7 +185,7 @@ export function SubscribeModal({ initialPlanId, initialCycleId, onClose }) {
                 </div>
               </fieldset>
             ) : (
-              <p className="mt-5 rounded-2xl bg-sage-light p-3 text-sm text-sage">
+              <p className="mt-5 rounded-2xl bg-leaf-light p-3 text-sm text-leaf">
                 The Weekender is a one-time purchase, so there’s no subscription and no billing cycle.
               </p>
             )}
@@ -197,7 +197,7 @@ export function SubscribeModal({ initialPlanId, initialCycleId, onClose }) {
                 return (
                   <div key={field.name}>
                     <label htmlFor={`field-${field.name}`} className="block text-sm font-bold text-ink">
-                      {field.label} <span aria-hidden="true" className="text-terracotta-dark">*</span>
+                      {field.label} <span aria-hidden="true" className="text-tomato-dark">*</span>
                     </label>
                     <input
                       ref={(element) => {
@@ -217,11 +217,11 @@ export function SubscribeModal({ initialPlanId, initialCycleId, onClose }) {
                       aria-invalid={error ? 'true' : 'false'}
                       aria-describedby={error ? errorId : undefined}
                       className={`mt-1.5 w-full rounded-xl border-2 bg-white px-4 py-3 text-base text-ink transition focus:outline-none ${
-                        error ? 'border-terracotta-dark' : 'border-sand-dark focus:border-ink'
+                        error ? 'border-tomato-dark' : 'border-sand-dark focus:border-ink'
                       }`}
                     />
                     {error && (
-                      <p id={errorId} className="mt-1.5 text-sm font-semibold text-terracotta-dark">
+                      <p id={errorId} className="mt-1.5 text-sm font-semibold text-tomato-dark">
                         <span aria-hidden="true">⚠ </span>
                         {error}
                       </p>
@@ -234,7 +234,7 @@ export function SubscribeModal({ initialPlanId, initialCycleId, onClose }) {
 
           {/* Right: order summary */}
           <div className="flex flex-col bg-sand p-6 sm:p-8 md:rounded-r-3xl">
-            <h3 className="font-serif text-xl font-semibold text-ink">Order summary</h3>
+            <h3 className="font-display text-xl font-semibold text-ink">Order summary</h3>
             <OrderLines quote={quote} />
 
             <p className="mt-4 text-xs leading-relaxed text-ink-soft">
@@ -245,7 +245,7 @@ export function SubscribeModal({ initialPlanId, initialCycleId, onClose }) {
             <button
               type="submit"
               disabled={status === 'submitting'}
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-terracotta px-6 py-4 font-semibold text-white transition hover:bg-terracotta-dark disabled:cursor-wait disabled:opacity-80"
+              className="btn-toy mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-tomato px-6 py-4 font-semibold text-white transition hover:bg-tomato-dark disabled:cursor-wait disabled:opacity-80"
             >
               {status === 'submitting' ? (
                 'Processing…'
@@ -287,7 +287,7 @@ function OrderLines({ quote }) {
         ))}
         <div className="flex justify-between gap-3 border-t border-sand-dark pt-3 text-base">
           <dt className="font-bold text-ink">Due today</dt>
-          <dd className="font-serif text-xl font-semibold text-ink tabular-nums">{formatPrice(quote.total)}</dd>
+          <dd className="font-display text-xl font-semibold text-ink tabular-nums">{formatPrice(quote.total)}</dd>
         </div>
       </dl>
       {quote.plan.recurring && (
@@ -304,10 +304,10 @@ function Confirmation({ order, headingRef, onClose }) {
   const firstName = order.name.split(' ')[0];
   return (
     <div className="p-6 text-center sm:p-10">
-      <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-sage text-cream">
+      <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-leaf text-cream">
         <PartyPopper className="h-8 w-8" aria-hidden="true" />
       </span>
-      <h2 id="subscribe-title" ref={headingRef} tabIndex={-1} className="mt-5 font-serif text-3xl font-semibold text-ink focus:outline-none sm:text-4xl">
+      <h2 id="subscribe-title" ref={headingRef} tabIndex={-1} className="mt-5 font-display text-3xl font-semibold text-ink focus:outline-none sm:text-4xl">
         Welcome to the Marlowby Community!
       </h2>
       <p id="subscribe-description" className="mx-auto mt-3 max-w-md text-ink-soft">
@@ -317,8 +317,8 @@ function Confirmation({ order, headingRef, onClose }) {
 
       <div className="mx-auto mt-8 max-w-md rounded-3xl bg-sand p-6 text-left">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="font-serif text-lg font-semibold text-ink">Order {order.number}</h3>
-          <span className="inline-flex items-center gap-1 rounded-full bg-sage-light px-2.5 py-1 text-xs font-bold text-sage">
+          <h3 className="font-display text-lg font-semibold text-ink">Order {order.number}</h3>
+          <span className="inline-flex items-center gap-1 rounded-full bg-leaf-light px-2.5 py-1 text-xs font-bold text-leaf">
             <CircleCheck className="h-3.5 w-3.5" aria-hidden="true" /> Confirmed
           </span>
         </div>

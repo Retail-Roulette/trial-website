@@ -2,33 +2,47 @@
 
 /*
  * Tailwind v4 theme configuration.
- * Every variable below becomes a utility class: --color-terracotta -> bg-terracotta, text-terracotta, etc.
+ * Every variable below becomes a utility class: --color-tomato -> bg-tomato, text-tomato, etc.
+ *
+ * Brand: red (tomato), green (leaf), yellow (sunny) and white, balanced by warm neutrals.
  * Measured contrast ratios (WCAG 2.1 AA needs 4.5:1 for normal text):
- *   ink on cream ............ 16.5:1    white on terracotta ........ 5.2:1
- *   ink-soft on cream ........ 7.2:1    cream on sage .............. 9.2:1
- *   ink-soft on sand ......... 6.5:1    sage on sage-light ......... 8.0:1
- *   terracotta on cream ...... 4.9:1    terracotta-light on ink ... 14.2:1
- *   terracotta-dark on cream . 6.8:1    cream at 75% on sage ....... 6.0:1
- * Rules we follow: small terracotta text uses terracotta-dark (plain terracotta is only 4.4:1 on sand),
- * dark sections use terracotta-light for accents, and text on sage is never below 75% opacity.
+ *   white on tomato ......... 5.2:1     ink on sunny ............ 11.4:1
+ *   white on leaf ........... 5.4:1     ink-soft on cream ........ 7.4:1
+ *   tomato-dark on cream .... 7.3:1     leaf on sand ............. 4.8:1
+ *   tomato on cream ......... 5.1:1     ink-soft on sand ......... 6.8:1
+ * Rules we follow: white text never sits on yellow; small red text uses tomato-dark;
+ * small green text on sand uses leaf-dark.
  */
 @theme {
-  /* Brand palette */
-  --color-cream: #faf8f5;
-  --color-sand: #f2ece4;
-  --color-sand-dark: #e6dccf;
+  /* Neutrals */
+  --color-cream: #fffbf2;
+  --color-sand: #f7f1e3;
+  --color-sand-dark: #eae0cb;
   --color-ink: #1c1917;
   --color-ink-soft: #57534e;
-  --color-terracotta: #b84a24;
-  --color-terracotta-dark: #963a1a;
-  --color-terracotta-light: #f7e4da;
-  --color-sage: #234b3e;
-  --color-sage-dark: #1a382e;
-  --color-sage-light: #e1ebe6;
 
-  /* Typography */
-  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  /* Red */
+  --color-tomato: #cf2a2a;
+  --color-tomato-dark: #a8152a;
+  --color-tomato-light: #fde3e0;
+
+  /* Green */
+  --color-leaf: #0f7a43;
+  --color-leaf-dark: #0b5e34;
+  --color-leaf-light: #ddf2e4;
+
+  /* Yellow */
+  --color-sunny: #ffc93c;
+  --color-sunny-dark: #e9a800;
+  --color-sunny-light: #fff1c7;
+
+  /* Typography: rounded, friendly display face + clean body text */
+  --font-display: 'Fredoka', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* One shared easing curve keeps every transition feeling like part of the same system. */
+  --ease-bounce: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Custom animations */
   --animate-float: float 6s ease-in-out infinite;
@@ -93,14 +107,202 @@ body {
  * :focus-visible only shows the ring for keyboard users, not mouse clicks.
  */
 :focus-visible {
-  outline: 3px solid var(--color-terracotta);
+  outline: 3px solid var(--color-tomato);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 /* On dark backgrounds, switch to a light ring so it stays visible. */
 .on-dark :focus-visible {
-  outline-color: var(--color-terracotta-light);
+  outline-color: var(--color-tomato-light);
+}
+
+/* ───────── U.S. map ───────── */
+
+.map-state {
+  fill: #f2ece4;
+  stroke: #d6cfc7;
+  stroke-width: 0.75;
+  transition: fill 0.2s ease;
+}
+.map-state:hover {
+  fill: #e9e0d4;
+}
+.map-state.is-active {
+  fill: #fff1c7;
+}
+
+/* City pins: SVG elements don't reliably show CSS outlines, so we draw our own focus ring. */
+.map-pin {
+  cursor: pointer;
+  outline: none;
+}
+.map-pin .pin-focus {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.map-pin:focus-visible .pin-focus {
+  opacity: 1;
+}
+.map-pin .pin-dot {
+  transition: transform 0.2s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.map-pin:hover .pin-dot,
+.map-pin:focus-visible .pin-dot {
+  transform: scale(1.35);
+}
+
+/* "Uber-style" shimmer that runs along the white route once the van arrives. */
+.route-shimmer {
+  stroke-dasharray: 3 14;
+  animation:
+    route-flow 1.1s linear infinite,
+    route-pulse 1.6s ease-in-out infinite;
+}
+@keyframes route-flow {
+  to {
+    stroke-dashoffset: -17;
+  }
+}
+@keyframes route-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Expanding ring around the destination pin. */
+.beacon-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: beacon 1.8s ease-out infinite;
+}
+@keyframes beacon {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* ───────── Playful interaction system ─────────
+ * A small set of reusable classes so every hover, press and reveal feels like part of one system.
+ */
+
+/* Chunky "toy" buttons: a solid bottom edge that lifts on hover and presses down on click. */
+.btn-toy {
+  box-shadow: 0 4px 0 0 rgb(28 25 23 / 0.22);
+  transition:
+    transform 0.25s var(--ease-bounce),
+    box-shadow 0.25s var(--ease-bounce),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.btn-toy:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 0 rgb(28 25 23 / 0.22);
+}
+.btn-toy:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 rgb(28 25 23 / 0.22);
+  transition-duration: 0.08s;
+}
+
+/* Fade-and-rise reveal, triggered by <Reveal> when an element scrolls into view. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s var(--ease-smooth),
+    transform 0.7s var(--ease-smooth);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* Once the entrance finishes, drop the stagger delay so hover effects respond instantly. */
+.reveal.is-done {
+  transition-delay: 0ms;
+}
+
+/*
+ * Cards gently lift toward the cursor (or keyboard focus) with a deeper shadow.
+ * Defined after .reveal on purpose: when a card uses both, the hover lift must win.
+ */
+.card-lift {
+  transition:
+    opacity 0.7s var(--ease-smooth),
+    transform 0.45s var(--ease-smooth),
+    box-shadow 0.45s var(--ease-smooth);
+}
+.card-lift:hover,
+.card-lift:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 40px -18px rgb(28 25 23 / 0.35);
+}
+
+/* Highlighter-pen sweep behind key words, triggered by <Marker> on scroll. */
+.marker {
+  background-image: linear-gradient(var(--marker-color, var(--color-sunny)), var(--marker-color, var(--color-sunny)));
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 0% 0.32em;
+  padding-inline: 0.05em;
+  transition: background-size 0.9s var(--ease-smooth) 0.25s;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.marker.is-visible {
+  background-size: 100% 0.32em;
+}
+
+/* Arrowheads on scroll-drawn lines pop in once the line finishes drawing. */
+.draw-head {
+  opacity: 0;
+  transform: scale(0.4);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s var(--ease-bounce);
+}
+.draw-head.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Subtle dot patterns for colorful section backgrounds. */
+.bg-dots {
+  background-image: radial-gradient(rgb(28 25 23 / 0.07) 1.5px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+.bg-dots-light {
+  background-image: radial-gradient(rgb(255 255 255 / 0.16) 1.5px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+
+/* Slow drift for decorative geometric shapes. */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(6px, -10px) rotate(8deg);
+  }
+}
+.shape-drift {
+  animation: drift 9s ease-in-out infinite;
 }
 
 /* Respect users who prefer reduced motion (WCAG 2.3.3). */
@@ -114,5 +316,15 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  /* Show revealed content immediately instead of sliding it in. */
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .btn-toy:hover,
+  .card-lift:hover,
+  .card-lift:focus-within {
+    transform: none;
   }
 }

@@ -14,7 +14,7 @@ export function Highlight({ text, query }) {
   const parts = text.split(new RegExp(`(${escapeRegExp(trimmed)})`, 'gi'));
   return parts.map((part, index) =>
     part.toLowerCase() === trimmed.toLowerCase() ? (
-      <mark key={index} className="rounded bg-terracotta-light px-0.5 text-ink">
+      <mark key={index} className="rounded-sm bg-tomato-light text-ink">
         {part}
       </mark>
     ) : (

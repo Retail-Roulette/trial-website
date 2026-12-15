@@ -1,0 +1,853 @@
+{
+  "generatedAt": "2026-12-15T05:46:47.146Z",
+  "source": "OpenStreetMap via the Overpass API",
+  "license": "ODbL: © OpenStreetMap contributors",
+  "spots": {
+    "kansas-city": [
+      {
+        "name": "Arthur Bryant's",
+        "kind": "restaurant",
+        "cuisine": [
+          "barbecue"
+        ],
+        "matches": [
+          "BBQ & Smoked"
+        ],
+        "address": "1727 Brooklyn Avenue",
+        "website": "https://www.arthurbryantsbbq.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/183523762",
+        "coords": [
+          -94.55606,
+          39.09148
+        ]
+      },
+      {
+        "name": "Blip Coffee Roasters",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop"
+        ],
+        "matches": [
+          "Coffee & Tea"
+        ],
+        "address": "1301 Woodswether Road",
+        "website": "https://www.bliproasters.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/11862393846",
+        "coords": [
+          -94.59974,
+          39.1079
+        ]
+      },
+      {
+        "name": "Cafe Cà Phê",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop",
+          "tea"
+        ],
+        "matches": [
+          "Coffee & Tea"
+        ],
+        "address": "916 East 5th Street",
+        "website": "https://www.cafecaphe.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/11914097032",
+        "coords": [
+          -94.57248,
+          39.11049
+        ]
+      },
+      {
+        "name": "Gates Bar.B.Q",
+        "kind": "restaurant",
+        "cuisine": [
+          "american",
+          "barbecue"
+        ],
+        "matches": [
+          "BBQ & Smoked"
+        ],
+        "address": "1221 Brooklyn Avenue",
+        "website": "https://gatesbbq.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/1804645516",
+        "coords": [
+          -94.55577,
+          39.09842
+        ]
+      }
+    ],
+    "chicago": [
+      {
+        "name": "Do-Rite Donuts & Coffee",
+        "kind": "cafe",
+        "cuisine": [
+          "donut",
+          "coffee"
+        ],
+        "matches": [
+          "Breads & Pizza",
+          "Spice & Heat"
+        ],
+        "address": "181 North Morgan Street",
+        "website": "http://doritedonuts.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/5452994604",
+        "coords": [
+          -87.65198,
+          41.88535
+        ]
+      },
+      {
+        "name": "Alegrias Seafood Chicago",
+        "kind": "restaurant",
+        "cuisine": [
+          "mexican"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "1024 North Ashland Avenue",
+        "website": "http://alegriasseafoodchicago.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3575072897",
+        "coords": [
+          -87.66764,
+          41.90048
+        ]
+      },
+      {
+        "name": "Alhambra Palace",
+        "kind": "restaurant",
+        "cuisine": [
+          "middle eastern"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "1240 West Randolph Street",
+        "website": "http://www.alhambrapalacerestaurant.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/5460698312",
+        "coords": [
+          -87.65824,
+          41.88461
+        ]
+      },
+      {
+        "name": "Cafe L'Appetito",
+        "kind": "cafe",
+        "cuisine": [
+          "italian",
+          "sandwich"
+        ],
+        "matches": [
+          "Breads & Pizza"
+        ],
+        "address": "30 East Huron Street",
+        "website": "https://www.lappetito.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3617803834",
+        "coords": [
+          -87.62662,
+          41.89504
+        ]
+      }
+    ],
+    "new-orleans": [
+      {
+        "name": "Dué Market",
+        "kind": "cafe",
+        "cuisine": [
+          "italian",
+          "ice cream"
+        ],
+        "matches": [
+          "Coffee & Tea",
+          "Sweets & Treats"
+        ],
+        "address": "3306 Esplanade Avenue",
+        "website": "https://www.duemarket.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/14400916981",
+        "coords": [
+          -90.08515,
+          29.98057
+        ]
+      },
+      {
+        "name": "EnVie",
+        "kind": "cafe",
+        "cuisine": [
+          "cake",
+          "coffee shop"
+        ],
+        "matches": [
+          "Coffee & Tea",
+          "Sweets & Treats"
+        ],
+        "address": "1241 Decatur Street",
+        "website": "http://cafeenvie.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/332239446",
+        "coords": [
+          -90.05875,
+          29.96147
+        ]
+      },
+      {
+        "name": "Aroma Indian Cuisine",
+        "kind": "restaurant",
+        "cuisine": [
+          "indian"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "3100 Magazine Street",
+        "website": "https://aromanolaindiancuisine.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3348589963",
+        "coords": [
+          -90.0855,
+          29.92438
+        ]
+      },
+      {
+        "name": "Bon Ton Cafe",
+        "kind": "restaurant",
+        "cuisine": [
+          "cajun"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "401 Magazine Street",
+        "website": "https://www.thebontoncafe.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3354870979",
+        "coords": [
+          -90.06808,
+          29.94959
+        ]
+      }
+    ],
+    "boston": [
+      {
+        "name": "Aquapazza",
+        "kind": "restaurant",
+        "cuisine": [
+          "seafood",
+          "italian"
+        ],
+        "matches": [
+          "Seafood"
+        ],
+        "address": "135 Richmond Street",
+        "website": "https://aquapazza-boston.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/5615401126",
+        "coords": [
+          -71.0541,
+          42.36326
+        ]
+      },
+      {
+        "name": "Eddie V's Prime Seafood",
+        "kind": "restaurant",
+        "cuisine": [
+          "seafood"
+        ],
+        "matches": [
+          "Seafood"
+        ],
+        "address": "122 Belvidere Street",
+        "website": "https://www.eddiev.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/7597407210",
+        "coords": [
+          -71.08283,
+          42.34622
+        ]
+      },
+      {
+        "name": "Mike's Pastry",
+        "kind": "pastry",
+        "cuisine": [
+          "italian"
+        ],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "300 Hanover Street",
+        "website": "https://www.mikespastry.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/2430572068",
+        "coords": [
+          -71.05424,
+          42.36419
+        ]
+      },
+      {
+        "name": "Union Square Donuts",
+        "kind": "fast_food",
+        "cuisine": [
+          "donut"
+        ],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "20 Bow Street",
+        "website": "http://unionsquaredonuts.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/2488980563",
+        "coords": [
+          -71.09724,
+          42.38084
+        ]
+      }
+    ],
+    "seattle": [
+      {
+        "name": "Alexandra’s Macarons",
+        "kind": "cafe",
+        "cuisine": [
+          "macarons"
+        ],
+        "matches": [
+          "Coffee & Tea"
+        ],
+        "address": "1410 18th Avenue",
+        "website": "https://alexandrasmacarons.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/2375132080",
+        "coords": [
+          -122.30869,
+          47.61326
+        ]
+      },
+      {
+        "name": "Analog Coffee",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop"
+        ],
+        "matches": [
+          "Coffee & Tea"
+        ],
+        "address": "235 Summit Avenue East",
+        "website": "https://analogcoffee.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/2158667407",
+        "coords": [
+          -122.32546,
+          47.62073
+        ]
+      },
+      {
+        "name": "Anthony's Fish Bar",
+        "kind": "restaurant",
+        "cuisine": [
+          "seafood"
+        ],
+        "matches": [
+          "Seafood"
+        ],
+        "address": "2201 Alaskan Way",
+        "website": "https://www.anthonys.com/restaurants/detail/anthonys-fish-bar/",
+        "osmUrl": "https://www.openstreetmap.org/node/2127063768",
+        "coords": [
+          -122.34792,
+          47.61071
+        ]
+      },
+      {
+        "name": "Anthony's Pier 66",
+        "kind": "restaurant",
+        "cuisine": [
+          "seafood"
+        ],
+        "matches": [
+          "Seafood"
+        ],
+        "address": "2201 Alaskan Way",
+        "website": "https://www.anthonys.com/restaurants/detail/anthonys-pier-66/",
+        "osmUrl": "https://www.openstreetmap.org/node/2127063769",
+        "coords": [
+          -122.34825,
+          47.61082
+        ]
+      }
+    ],
+    "nashville": [
+      {
+        "name": "Cinco de Mayo",
+        "kind": "restaurant",
+        "cuisine": [
+          "mexican"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "2032 West End Avenue",
+        "website": "https://www.cincodemayomexicanrestaurant.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/12200086783",
+        "coords": [
+          -86.8011,
+          36.1507
+        ]
+      },
+      {
+        "name": "Em & Me",
+        "kind": "restaurant",
+        "cuisine": [
+          "vietnamese"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "1244 3rd Avenue North",
+        "website": "https://emandmecafe.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/14221062601",
+        "coords": [
+          -86.78619,
+          36.17773
+        ]
+      },
+      {
+        "name": "Cocorico Bakery & Café",
+        "kind": "bakery",
+        "cuisine": [],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "1600 Division Street",
+        "website": "https://www.cocoricocuisine.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/14309081760",
+        "coords": [
+          -86.79207,
+          36.15237
+        ]
+      },
+      {
+        "name": "d'Andrews Bakery",
+        "kind": "bakery",
+        "cuisine": [],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "555 Church Street",
+        "website": "https://dandrewsbakery.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/6314914102",
+        "coords": [
+          -86.78098,
+          36.16263
+        ]
+      }
+    ],
+    "philadelphia": [
+      {
+        "name": "Adobe Cafe",
+        "kind": "restaurant",
+        "cuisine": [
+          "pizza"
+        ],
+        "matches": [
+          "Breads & Pizza"
+        ],
+        "address": "1919 East Passyunk Avenue",
+        "website": "https://www.myadobecafe.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3629235052",
+        "coords": [
+          -75.16769,
+          39.9261
+        ]
+      },
+      {
+        "name": "All Day Hoagies and Ice Cream",
+        "kind": "restaurant",
+        "cuisine": [
+          "ice cream",
+          "sandwich"
+        ],
+        "matches": [
+          "Breads & Pizza"
+        ],
+        "address": "2809 West Girard Avenue",
+        "website": "https://www.alldayhoagiesandicecream.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/10109754330",
+        "coords": [
+          -75.18222,
+          39.97453
+        ]
+      },
+      {
+        "name": "FRIEDA",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop",
+          "bakery"
+        ],
+        "matches": [
+          "Breads & Pizza"
+        ],
+        "address": "320 Walnut Street",
+        "website": "https://friedaforgenerations.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/6223870595",
+        "coords": [
+          -75.14705,
+          39.9471
+        ]
+      },
+      {
+        "name": "Grindcore House",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee",
+          "sandwich"
+        ],
+        "matches": [
+          "Breads & Pizza"
+        ],
+        "address": "1515 South 4th Street",
+        "website": "https://www.grindcorehouse.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3118475655",
+        "coords": [
+          -75.15186,
+          39.92903
+        ]
+      }
+    ],
+    "denver": [
+      {
+        "name": "Aloy Modern Thai",
+        "kind": "restaurant",
+        "cuisine": [
+          "thai"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "2134 Larimer Street",
+        "website": "https://www.aloythai.com/modern-thai/",
+        "osmUrl": "https://www.openstreetmap.org/node/4709170903",
+        "coords": [
+          -104.99057,
+          39.75434
+        ]
+      },
+      {
+        "name": "Aloy Thai Eatery - Capitol Hill",
+        "kind": "restaurant",
+        "cuisine": [
+          "thai"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "211 East 7th Avenue",
+        "website": "https://www.aloythai.com/thai-eatery/",
+        "osmUrl": "https://www.openstreetmap.org/node/10197030389",
+        "coords": [
+          -104.98456,
+          39.72748
+        ]
+      },
+      {
+        "name": "Sesame Sandwiches",
+        "kind": "cafe",
+        "cuisine": [
+          "vietnamese"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "1432 East 22nd Avenue",
+        "website": "https://www.welovesesame.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/13087486916",
+        "coords": [
+          -104.96998,
+          39.74934
+        ]
+      },
+      {
+        "name": "Aviano Coffee",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop"
+        ],
+        "matches": [],
+        "address": "244 Detroit Street",
+        "website": "https://www.avianocoffee.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/1068489057",
+        "coords": [
+          -104.95436,
+          39.72037
+        ]
+      }
+    ],
+    "miami": [
+      {
+        "name": "Azucar Ice Cream Company",
+        "kind": "restaurant",
+        "cuisine": [
+          "ice cream"
+        ],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "1503 Southwest 8th Street",
+        "website": "https://www.azucaricecream.com/location/azucar-ice-cream-miami-fl/",
+        "osmUrl": "https://www.openstreetmap.org/node/3243659271",
+        "coords": [
+          -80.21965,
+          25.76584
+        ]
+      },
+      {
+        "name": "Capital One Café at Brickell",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop"
+        ],
+        "matches": [
+          "Coffee & Tea"
+        ],
+        "address": "850 South Miami Avenue",
+        "website": "https://www.capitalone.com/local/southflorida-brickell/",
+        "osmUrl": "https://www.openstreetmap.org/node/6010863676",
+        "coords": [
+          -80.19361,
+          25.76565
+        ]
+      },
+      {
+        "name": "Cortadito Coffee House",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop"
+        ],
+        "matches": [
+          "Coffee & Tea"
+        ],
+        "address": "800 Brickell Avenue suite 105",
+        "website": "https://cortaditocoffeehouse.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/13119552527",
+        "coords": [
+          -80.19115,
+          25.7656
+        ]
+      },
+      {
+        "name": "Rosetta Bakery",
+        "kind": "bakery",
+        "cuisine": [],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "824 South Miami Avenue",
+        "website": "https://www.rosettabakery.com/location/rosetta-bakery-brickell-heights/",
+        "osmUrl": "https://www.openstreetmap.org/node/14344203504",
+        "coords": [
+          -80.19345,
+          25.76589
+        ]
+      }
+    ],
+    "minneapolis": [
+      {
+        "name": "Baba's Hummus House & Mana'eesh Bakery",
+        "kind": "cafe",
+        "cuisine": [
+          "middle eastern",
+          "coffee"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "2220 Lyndale Avenue South",
+        "website": "https://lovebabas.com/pages/babas-cafe",
+        "osmUrl": "https://www.openstreetmap.org/node/5287946342",
+        "coords": [
+          -93.28831,
+          44.96027
+        ]
+      },
+      {
+        "name": "Banh Mi House",
+        "kind": "restaurant",
+        "cuisine": [
+          "vietnamese"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "1024 Washington Avenue South;Washington Ave S",
+        "website": "https://www.banhmihouse.co/",
+        "osmUrl": "https://www.openstreetmap.org/node/12793964538",
+        "coords": [
+          -93.25368,
+          44.97588
+        ]
+      },
+      {
+        "name": "Caravelle Restaurant",
+        "kind": "restaurant",
+        "cuisine": [
+          "chinese",
+          "vietnamese"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "2529 Nicollet Avenue",
+        "website": "https://www.caravellempls.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/4619841619",
+        "coords": [
+          -93.27766,
+          44.95629
+        ]
+      },
+      {
+        "name": "Backstory Coffee",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop"
+        ],
+        "matches": [],
+        "address": "528 North Washington Avenue",
+        "website": "https://backstory.coffee/",
+        "osmUrl": "https://www.openstreetmap.org/node/10261058580",
+        "coords": [
+          -93.27513,
+          44.98666
+        ]
+      }
+    ],
+    "san-francisco": [
+      {
+        "name": "Anchor Oyster Bar",
+        "kind": "restaurant",
+        "cuisine": [
+          "seafood"
+        ],
+        "matches": [
+          "Seafood"
+        ],
+        "address": "579 Castro Street",
+        "website": "http://anchoroysterbar.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/2321299142",
+        "coords": [
+          -122.43475,
+          37.7597
+        ]
+      },
+      {
+        "name": "Andersen Bakery",
+        "kind": "cafe",
+        "cuisine": [
+          "sandwich"
+        ],
+        "matches": [
+          "Breads & Pizza"
+        ],
+        "address": "1390 Market Street",
+        "website": "https://www.andersenbakeryusa.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/2411692096",
+        "coords": [
+          -122.41757,
+          37.77704
+        ]
+      },
+      {
+        "name": "Bar Crudo",
+        "kind": "restaurant",
+        "cuisine": [
+          "fish"
+        ],
+        "matches": [
+          "Seafood"
+        ],
+        "address": "655 Divisadero Street",
+        "website": "https://www.barcrudo.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/1369329145",
+        "coords": [
+          -122.43813,
+          37.77571
+        ]
+      },
+      {
+        "name": "Cafe Réveille",
+        "kind": "cafe",
+        "cuisine": [
+          "sandwich",
+          "coffee shop"
+        ],
+        "matches": [
+          "Breads & Pizza"
+        ],
+        "address": "201 Steiner Street",
+        "website": "https://www.cafereveille.com/lowerhaight",
+        "osmUrl": "https://www.openstreetmap.org/node/647656706",
+        "coords": [
+          -122.43207,
+          37.77106
+        ]
+      }
+    ],
+    "savannah": [
+      {
+        "name": "Back In The Day Bakery",
+        "kind": "cafe",
+        "cuisine": [
+          "bakery",
+          "coffee shop"
+        ],
+        "matches": [
+          "Sweets & Treats",
+          "Breads & Pizza"
+        ],
+        "address": null,
+        "website": "https://backinthedaybakery.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/11933939231",
+        "coords": [
+          -81.10144,
+          32.05462
+        ]
+      },
+      {
+        "name": "Pizzeria Vittoria Napoletana",
+        "kind": "restaurant",
+        "cuisine": [
+          "pizza"
+        ],
+        "matches": [
+          "Breads & Pizza"
+        ],
+        "address": "2411 De Soto Avenue",
+        "website": "https://www.vittoriapizzeria.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/7799378324",
+        "coords": [
+          -81.10201,
+          32.05475
+        ]
+      },
+      {
+        "name": "Screaming Mimi's",
+        "kind": "restaurant",
+        "cuisine": [
+          "pizza"
+        ],
+        "matches": [
+          "Breads & Pizza"
+        ],
+        "address": "513 East Oglethorpe Lane",
+        "website": "https://www.screaminmimispizza.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3697289463",
+        "coords": [
+          -81.08751,
+          32.07485
+        ]
+      },
+      {
+        "name": "Savannah Bee Company",
+        "kind": "deli",
+        "cuisine": [],
+        "matches": [
+          "Breads & Pizza"
+        ],
+        "address": "104 West Broughton Street",
+        "website": "https://savannahbee.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/2186774467",
+        "coords": [
+          -81.09321,
+          32.07944
+        ]
+      }
+    ]
+  }
+}

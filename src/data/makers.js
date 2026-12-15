@@ -1,12 +1,12 @@
 /**
  * Small businesses featured in the Maker Spotlight (illustrative).
- * `cityId` links each maker to a box in cities.js; `category` powers the search filter.
+ * `cityId` links each maker to a box in citiesData.js; `category` is shown as a tag.
  */
 export const makers = [
   {
     id: 'ferncliff',
     business: 'Ferncliff Roasting Co.',
-    cityId: 'portland',
+    cityId: 'portland-or',
     location: 'Portland, OR',
     founder: 'Maya Okafor',
     role: 'Founder & Head Roaster',
