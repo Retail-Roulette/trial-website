@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+
+/*
+ * Tailwind v4 theme configuration.
+ * Every variable below becomes a utility class: --color-terracotta -> bg-terracotta, text-terracotta, etc.
+ * Measured contrast ratios (WCAG 2.1 AA needs 4.5:1 for normal text):
+ *   ink on cream ............ 16.5:1    white on terracotta ........ 5.2:1
+ *   ink-soft on cream ........ 7.2:1    cream on sage .............. 9.2:1
+ *   ink-soft on sand ......... 6.5:1    sage on sage-light ......... 8.0:1
+ *   terracotta on cream ...... 4.9:1    terracotta-light on ink ... 14.2:1
+ *   terracotta-dark on cream . 6.8:1    cream at 75% on sage ....... 6.0:1
+ * Rules we follow: small terracotta text uses terracotta-dark (plain terracotta is only 4.4:1 on sand),
+ * dark sections use terracotta-light for accents, and text on sage is never below 75% opacity.
+ */
+@theme {
+  /* Brand palette */
+  --color-cream: #faf8f5;
+  --color-sand: #f2ece4;
+  --color-sand-dark: #e6dccf;
+  --color-ink: #1c1917;
+  --color-ink-soft: #57534e;
+  --color-terracotta: #b84a24;
+  --color-terracotta-dark: #963a1a;
+  --color-terracotta-light: #f7e4da;
+  --color-sage: #234b3e;
+  --color-sage-dark: #1a382e;
+  --color-sage-light: #e1ebe6;
+
+  /* Typography */
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Custom animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-pop-in: pop-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  --animate-slide-in: slide-in 0.3s ease-out both;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes slide-in {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+}
+
+/* Smooth-scroll for anchor links; the padding keeps section headings clear of the sticky navbar. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply bg-cream font-sans text-ink antialiased;
+  /* Safety net against horizontal scrolling on small screens. "clip" (unlike "hidden") keeps position: sticky working. */
+  overflow-x: clip;
+}
+
+/*
+ * Visible keyboard focus everywhere (WCAG 2.4.7).
+ * :focus-visible only shows the ring for keyboard users, not mouse clicks.
+ */
+:focus-visible {
+  outline: 3px solid var(--color-terracotta);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* On dark backgrounds, switch to a light ring so it stays visible. */
+.on-dark :focus-visible {
+  outline-color: var(--color-terracotta-light);
+}
+
+/* Respect users who prefer reduced motion (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
