@@ -1,0 +1,12 @@
+# Dependencies: recreated by "npm install" (or "npm ci") from package.json and package-lock.json
+node_modules/
+
+# Build output: GitHub Actions builds the site fresh on every push
+dist/
+
+# Logs and editor/OS clutter
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

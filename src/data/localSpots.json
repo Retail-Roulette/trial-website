@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T05:46:47.146Z",
+  "generatedAt": "2026-12-15T05:57:59.862Z",
   "source": "OpenStreetMap via the Overpass API",
   "license": "ODbL: © OpenStreetMap contributors",
   "spots": {
@@ -846,6 +846,650 @@
         "coords": [
           -81.09321,
           32.07944
+        ]
+      }
+    ],
+    "burlington": [
+      {
+        "name": "Al's French Frys",
+        "kind": "restaurant",
+        "cuisine": [
+          "american",
+          "ice cream"
+        ],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "1251 Williston Road",
+        "website": "https://www.alsfrenchfrys.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/338068097",
+        "coords": [
+          -73.17432,
+          44.46718
+        ]
+      },
+      {
+        "name": "Burlington Bagel Bakery",
+        "kind": "bakery",
+        "cuisine": [
+          "bagel"
+        ],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "992 Shelburne Road",
+        "website": "https://www.burlingtonbagelbakery.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/577340259",
+        "coords": [
+          -73.20935,
+          44.4418
+        ]
+      },
+      {
+        "name": "Myer's Bagel Bakery",
+        "kind": "bakery",
+        "cuisine": [
+          "bagel"
+        ],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "408 Shelburne Road",
+        "website": "https://myersbagels.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/353361405",
+        "coords": [
+          -73.20807,
+          44.45404
+        ]
+      },
+      {
+        "name": "Lake Champlain Chocolates",
+        "kind": "confectionery",
+        "cuisine": [],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "65 Church Street",
+        "website": "https://www.lakechamplainchocolates.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/2477228107",
+        "coords": [
+          -73.21282,
+          44.47845
+        ]
+      }
+    ],
+    "memphis": [
+      {
+        "name": "Gus's World Famous Fried Chicken",
+        "kind": "restaurant",
+        "cuisine": [
+          "chicken"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "310 South Front Street",
+        "website": "https://www.gusfriedchicken.com/locations/downtown-memphis",
+        "osmUrl": "https://www.openstreetmap.org/node/1433957640",
+        "coords": [
+          -90.05788,
+          35.1383
+        ]
+      },
+      {
+        "name": "Charlie Vergos' Rendezvous",
+        "kind": "restaurant",
+        "cuisine": [
+          "barbecue"
+        ],
+        "matches": [
+          "BBQ & Smoked"
+        ],
+        "address": "52 South 2nd Street",
+        "website": "https://www.hogsfly.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/1741954346",
+        "coords": [
+          -90.05158,
+          35.14344
+        ]
+      },
+      {
+        "name": "Dr. Bean's Coffee and Tea Emporium",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop",
+          "tea"
+        ],
+        "matches": [],
+        "address": "387 South Main Street",
+        "website": "https://drbeanscoffee.com/cafe",
+        "osmUrl": "https://www.openstreetmap.org/node/13667958801",
+        "coords": [
+          -90.05824,
+          35.13593
+        ]
+      },
+      {
+        "name": "Tamp and Tap",
+        "kind": "cafe",
+        "cuisine": [
+          "breakfast",
+          "coffee shop"
+        ],
+        "matches": [],
+        "address": "122 Gayoso Avenue",
+        "website": "https://tampandtap.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/6025998786",
+        "coords": [
+          -90.05327,
+          35.14194
+        ]
+      }
+    ],
+    "los-angeles": [
+      {
+        "name": "505 La Fogat",
+        "kind": "restaurant",
+        "cuisine": [
+          "mexican"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "1205 Venice Boulevard",
+        "website": "https://505lafogata.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/13721929836",
+        "coords": [
+          -118.28108,
+          34.04274
+        ]
+      },
+      {
+        "name": "Bavel",
+        "kind": "restaurant",
+        "cuisine": [
+          "middle eastern"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "500 Mateo Street",
+        "website": "https://baveldtla.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/5953394925",
+        "coords": [
+          -118.23272,
+          34.04144
+        ]
+      },
+      {
+        "name": "Placita Cafe",
+        "kind": "cafe",
+        "cuisine": [
+          "mexican"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "711 North Main Street",
+        "website": "https://order.grubtools.com/r/placitacafe.html",
+        "osmUrl": "https://www.openstreetmap.org/node/13353854289",
+        "coords": [
+          -118.23776,
+          34.05864
+        ]
+      },
+      {
+        "name": "Alfred Coffee",
+        "kind": "cafe",
+        "cuisine": [
+          "pie",
+          "coffee"
+        ],
+        "matches": [],
+        "address": "714 Traction Avenue",
+        "website": "https://locations.alfred.la/arts-district",
+        "osmUrl": "https://www.openstreetmap.org/way/427628873",
+        "coords": [
+          -118.23644,
+          34.04531
+        ]
+      }
+    ],
+    "providence": [
+      {
+        "name": "Cafe La France",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop"
+        ],
+        "matches": [
+          "Coffee & Tea"
+        ],
+        "address": "100 Gaspee Street",
+        "website": "https://www.cafelafrance.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/11786174396",
+        "coords": [
+          -71.41341,
+          41.82907
+        ]
+      },
+      {
+        "name": "Coffee Exchange",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop"
+        ],
+        "matches": [
+          "Coffee & Tea"
+        ],
+        "address": "207 Wickenden Street",
+        "website": "https://www.thecoffeeexchange.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3221216661",
+        "coords": [
+          -71.3991,
+          41.8193
+        ]
+      },
+      {
+        "name": "Fish Co.",
+        "kind": "restaurant",
+        "cuisine": [
+          "seafood"
+        ],
+        "matches": [
+          "Seafood"
+        ],
+        "address": "15 Bridge Street",
+        "website": "https://www.fishcopvd.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/232067508",
+        "coords": [
+          -71.40233,
+          41.81804
+        ]
+      },
+      {
+        "name": "Pokeworks",
+        "kind": "restaurant",
+        "cuisine": [
+          "poke"
+        ],
+        "matches": [
+          "Seafood"
+        ],
+        "address": "212 Thayer Street",
+        "website": "https://pokeworks.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/10242936060",
+        "coords": [
+          -71.40071,
+          41.82737
+        ]
+      }
+    ],
+    "salt-lake-city": [
+      {
+        "name": "Alberto's",
+        "kind": "restaurant",
+        "cuisine": [
+          "mexican"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "511 South 300 West",
+        "website": "https://www.albertosmex.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/2756093396",
+        "coords": [
+          -111.89911,
+          40.75816
+        ]
+      },
+      {
+        "name": "All Chay",
+        "kind": "restaurant",
+        "cuisine": [
+          "vietnamese"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "1264 West 500 North",
+        "website": "https://all-chay.res-menu.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/489192578",
+        "coords": [
+          -111.92743,
+          40.78054
+        ]
+      },
+      {
+        "name": "All Purpose Bakehouse",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop",
+          "bakery"
+        ],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "779 South 200 East",
+        "website": "https://www.apbakehouse.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/13447180957",
+        "coords": [
+          -111.88508,
+          40.75218
+        ]
+      },
+      {
+        "name": "Dough Miner",
+        "kind": "cafe",
+        "cuisine": [
+          "pasty",
+          "donut"
+        ],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "945 South 300 West",
+        "website": "https://doughminer.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/9917679561",
+        "coords": [
+          -111.89943,
+          40.74839
+        ]
+      }
+    ],
+    "asheville": [
+      {
+        "name": "Addisae",
+        "kind": "restaurant",
+        "cuisine": [
+          "ethiopian"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "48 Commerce Street",
+        "website": "http://www.addissae.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/1681716037",
+        "coords": [
+          -82.55514,
+          35.59407
+        ]
+      },
+      {
+        "name": "Andaaz",
+        "kind": "restaurant",
+        "cuisine": [
+          "indian"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "15 Page Avenue",
+        "website": "https://www.andaazasheville.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/14079382401",
+        "coords": [
+          -82.55594,
+          35.59528
+        ]
+      },
+      {
+        "name": "Double D's Coffee & Desserts",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop",
+          "bakery"
+        ],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "41 Biltmore Avenue",
+        "website": "https://www.doubledscoffee.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/468666887",
+        "coords": [
+          -82.55141,
+          35.59323
+        ]
+      },
+      {
+        "name": "Farewell",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee",
+          "pastry"
+        ],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "11 Southside Avenue",
+        "website": "https://www.farewellavl.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/832248105",
+        "coords": [
+          -82.55247,
+          35.58835
+        ]
+      }
+    ],
+    "portland-or": [
+      {
+        "name": "Farina Bakery",
+        "kind": "bakery",
+        "cuisine": [
+          "ice cream",
+          "cake"
+        ],
+        "matches": [
+          "Coffee & Tea",
+          "Sweets & Treats"
+        ],
+        "address": "1844 Southeast Hawthorne Boulevard",
+        "website": "https://www.farinabakery.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/6307079427",
+        "coords": [
+          -122.6466,
+          45.51207
+        ]
+      },
+      {
+        "name": "Heart",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee",
+          "pastry"
+        ],
+        "matches": [
+          "Coffee & Tea",
+          "Sweets & Treats"
+        ],
+        "address": "2211 East Burnside Street",
+        "website": "https://www.heartroasters.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3158476761",
+        "coords": [
+          -122.64319,
+          45.52301
+        ]
+      },
+      {
+        "name": "Azar Indulgences",
+        "kind": "cafe",
+        "cuisine": [
+          "chocolate"
+        ],
+        "matches": [
+          "Coffee & Tea",
+          "Sweets & Treats"
+        ],
+        "address": "712 Southwest Salmon Street",
+        "website": "https://chocolate.azarindulgences.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/4026497197",
+        "coords": [
+          -122.68098,
+          45.5173
+        ]
+      },
+      {
+        "name": "Bar Loon",
+        "kind": "restaurant",
+        "cuisine": [
+          "regional",
+          "american"
+        ],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "3326 Southeast Belmont Street",
+        "website": "https://www.barloonpdx.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/4563881375",
+        "coords": [
+          -122.63034,
+          45.51635
+        ]
+      }
+    ],
+    "santa-fe": [
+      {
+        "name": "The New Baking Company",
+        "kind": "restaurant",
+        "cuisine": [
+          "american",
+          "mexican"
+        ],
+        "matches": [
+          "Spice & Heat",
+          "Coffee & Tea"
+        ],
+        "address": "504 West Cordova Road",
+        "website": "http://thenewbakingco.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/4988257544",
+        "coords": [
+          -105.95088,
+          35.6726
+        ]
+      },
+      {
+        "name": "Tune Up Cafe",
+        "kind": "cafe",
+        "cuisine": [
+          "new mexican"
+        ],
+        "matches": [
+          "Spice & Heat",
+          "Coffee & Tea"
+        ],
+        "address": "1115 Hickox Street",
+        "website": "https://tuneupsantafe.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/475976048",
+        "coords": [
+          -105.95871,
+          35.68136
+        ]
+      },
+      {
+        "name": "Boultawn's Bagelry, Café & Gallery",
+        "kind": "cafe",
+        "cuisine": [
+          "bakery",
+          "smoothie"
+        ],
+        "matches": [
+          "Spice & Heat",
+          "Coffee & Tea"
+        ],
+        "address": "226 North Guadalupe Street",
+        "website": "https://boultawns.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/6630369302",
+        "coords": [
+          -105.94481,
+          35.69029
+        ]
+      },
+      {
+        "name": "Alkemē",
+        "kind": "restaurant",
+        "cuisine": [
+          "taiwanese",
+          "vietnamese"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "227 Don Gaspar Avenue",
+        "website": "https://alkeme-santafe.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/4743112840",
+        "coords": [
+          -105.93975,
+          35.68543
+        ]
+      }
+    ],
+    "charleston": [
+      {
+        "name": "167 Raw Oyster Bar",
+        "kind": "restaurant",
+        "cuisine": [
+          "seafood"
+        ],
+        "matches": [
+          "Seafood"
+        ],
+        "address": "193 King Street",
+        "website": "https://www.167rawoysterbar.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/12639622475",
+        "coords": [
+          -79.93321,
+          32.77948
+        ]
+      },
+      {
+        "name": "A.W. Shuck's Seafood Shack",
+        "kind": "restaurant",
+        "cuisine": [
+          "seafood"
+        ],
+        "matches": [
+          "Seafood"
+        ],
+        "address": "208 King Street",
+        "website": "https://awshucksseafood.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/12637162343",
+        "coords": [
+          -79.93305,
+          32.78005
+        ]
+      },
+      {
+        "name": "Babas on Cannon",
+        "kind": "cafe",
+        "cuisine": [
+          "pastry",
+          "coffee shop"
+        ],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "11 Cannon Street",
+        "website": "https://www.babasoncannon.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/13021817948",
+        "coords": [
+          -79.9413,
+          32.79164
+        ]
+      },
+      {
+        "name": "Beech Café & Marketplace",
+        "kind": "cafe",
+        "cuisine": [
+          "poke",
+          "juice"
+        ],
+        "matches": [
+          "Seafood"
+        ],
+        "address": "475 East Bay Street",
+        "website": "https://www.beechrestaurants.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/12921842839",
+        "coords": [
+          -79.93014,
+          32.78867
         ]
       }
     ]
