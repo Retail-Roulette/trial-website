@@ -115,7 +115,7 @@ export function PricingPlans({ onSelectPlan }) {
                   <p className={`mt-2 min-h-10 text-sm ${featured ? 'text-white' : 'text-ink-soft'}`}>
                     {!plan.recurring ? (
                       <span className="inline-flex items-center gap-1.5">
-                        <Gift className="h-4 w-4 shrink-0" aria-hidden="true" /> No subscription. Ships the current city box.
+                        <Gift className="h-4 w-4 shrink-0" aria-hidden="true" /> No subscription. Ships any city box you choose.
                       </span>
                     ) : quote.boxes === 1 ? (
                       'Billed monthly. Skip or cancel anytime.'
