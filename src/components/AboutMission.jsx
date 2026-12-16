@@ -32,7 +32,7 @@ const PILLARS = [
 /** Impact metrics. Each number counts up from 0 when it scrolls into view. */
 const METRICS = [
   { value: 120, format: (n) => `${Math.round(n)}+`, label: 'Small Businesses Partnered', color: 'text-tomato' },
-  { value: 24, format: (n) => `${Math.round(n)}`, label: 'U.S. Cities Explored', color: 'text-leaf' },
+  { value: 38, format: (n) => `${Math.round(n)}`, label: 'U.S. City Boxes Available', color: 'text-leaf' },
   { value: 45, format: (n) => `$${Math.round(n)}K+`, label: 'Reinvested in Local Communities', color: 'text-ink' },
 ];
 
@@ -92,7 +92,7 @@ export function AboutMission() {
         />
 
         {/* Impact metrics. A description list pairs each number with its label for screen readers. */}
-        <dl className="mt-4 grid gap-4 sm:grid-cols-3">
+        <dl className="mt-4 grid gap-6 md:grid-cols-3">
           {METRICS.map((metric, index) => (
             <Reveal key={metric.label} delay={index * 110} className="card-lift flex flex-col-reverse rounded-[2rem] bg-sunny px-6 py-9 text-center">
               <dt className="mt-2 text-sm font-extrabold tracking-wide text-ink uppercase">{metric.label}</dt>

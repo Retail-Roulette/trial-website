@@ -15,11 +15,11 @@ import { SubscribeModal } from './components/SubscribeModal.jsx';
  * (navbar, explorer, pricing cards, footer) can open it, optionally with a plan pre-selected.
  */
 export default function App() {
-  // null = closed; otherwise the plan and billing cycle the modal should open with.
+  // null = closed; otherwise the plan, billing cycle and first-box city the modal should open with.
   const [checkout, setCheckout] = useState(null);
 
-  const openSubscribe = useCallback((planId = 'explorer', cycleId = 'monthly') => {
-    setCheckout({ planId, cycleId });
+  const openSubscribe = useCallback((planId = 'explorer', cycleId = 'monthly', cityId = undefined) => {
+    setCheckout({ planId, cycleId, cityId });
   }, []);
   const closeSubscribe = useCallback(() => setCheckout(null), []);
 
@@ -35,7 +35,7 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <Hero />
         <HowItWorks />
-        <USMapExplorer onSubscribe={openDefault} />
+        <USMapExplorer onSubscribe={(cityId) => openSubscribe('explorer', 'monthly', cityId)} />
         <MakerSpotlight />
         <PricingPlans onSelectPlan={openSubscribe} />
         <AboutMission />
@@ -45,7 +45,12 @@ export default function App() {
 
       {/* Rendering the modal only while open means its form state resets each time it opens. */}
       {checkout && (
-        <SubscribeModal initialPlanId={checkout.planId} initialCycleId={checkout.cycleId} onClose={closeSubscribe} />
+        <SubscribeModal
+          initialPlanId={checkout.planId}
+          initialCycleId={checkout.cycleId}
+          initialCityId={checkout.cityId}
+          onClose={closeSubscribe}
+        />
       )}
     </>
   );

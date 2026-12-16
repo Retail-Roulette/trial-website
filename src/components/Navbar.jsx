@@ -7,7 +7,7 @@ import { Logo } from './ui/Logo.jsx';
 export const NAV_LINKS = [
   { href: '#how-it-works', label: 'How It Works' },
   { href: '#explore', label: 'Explore Boxes' },
-  { href: '#makers', label: 'Local Makers' },
+  { href: '#makers', label: 'Reviews' },
   { href: '#pricing', label: 'Pricing' },
   { href: '#mission', label: 'Our Mission' },
 ];

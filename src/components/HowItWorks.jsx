@@ -65,23 +65,28 @@ function StepBadge({ number, color }) {
 function StepArrow() {
   return (
     <>
-      {/* Desktop: arrow points right, into the gap between cards */}
+      {/* Desktop: a thick arrow that starts inside this card, crosses the 80px gap and lands inside the next card */}
       <ScrollDraw
-        viewBox="0 0 80 60"
-        className="absolute top-20 -right-[3.4rem] z-10 hidden h-12 w-16 text-ink md:block"
-        d="M4 40 C 20 8, 50 6, 70 28"
-        head="M58 26 L71 29 L68 16"
+        viewBox="0 0 128 64"
+        className="absolute top-16 -right-[6.75rem] hidden h-16 w-32 text-ink md:block"
+        strokeWidth={6}
+        d="M6 46 C 34 4, 86 2, 118 34"
+        head="M100 34 L119 36 L115 17"
       />
-      {/* Mobile: arrow points down, into the gap below the card */}
+      {/* Mobile: the same idea pointing down, from this card's bottom into the top of the next card */}
       <ScrollDraw
-        viewBox="0 0 60 80"
-        className="absolute -bottom-[3.25rem] left-1/2 z-10 h-12 w-10 -translate-x-1/2 text-ink md:hidden"
-        d="M20 4 C 44 22, 40 50, 26 70"
-        head="M20 58 L26 71 L37 62"
+        viewBox="0 0 64 112"
+        className="absolute -bottom-[5.75rem] left-[30%] h-28 w-16 text-ink md:hidden"
+        strokeWidth={6}
+        d="M18 6 C 54 34, 50 74, 30 104"
+        head="M22 88 L29 106 L46 96"
       />
     </>
   );
 }
+
+/** Earlier cards sit above later ones, so each arrow stays visible where it overlaps the next card. */
+const STACKING = ['z-30', 'z-20', 'z-10'];
 
 export function HowItWorks() {
   return (
@@ -108,7 +113,7 @@ export function HowItWorks() {
               as="li"
               key={step.title}
               delay={index * 120}
-              className="relative flex flex-col items-center rounded-[2rem] bg-white p-8 text-center shadow-[0_8px_0_0_rgb(28_25_23_/_0.12)]"
+              className={`relative flex flex-col items-center rounded-[2rem] bg-white p-8 text-center shadow-[0_8px_0_0_rgb(28_25_23_/_0.12)] ${STACKING[index]}`}
             >
               <div className="relative transition duration-500 hover:-rotate-6">
                 <StepBadge number={index + 1} color={step.badge} />

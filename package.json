@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "fetch:spots": "node scripts/fetch-local-spots.mjs"
+    "fetch:spots": "node scripts/fetch-local-spots.mjs",
+    "fetch:photos": "node scripts/fetch-city-photos.mjs"
   },
   "dependencies": {
     "d3-geo": "^3.1.1",

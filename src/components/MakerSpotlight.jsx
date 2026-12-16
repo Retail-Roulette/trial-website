@@ -1,18 +1,31 @@
-import { Gift, MapPin, Quote } from 'lucide-react';
-import { categoryLabel } from '../data/categories.js';
-import { makers } from '../data/makers.js';
-import { formatPrice } from '../lib/pricing.js';
-import { ItemIcon } from './ui/ItemIcon.jsx';
+import { ExternalLink, MapPin, Quote, Star } from 'lucide-react';
+import { reviews } from '../data/reviews.js';
 import { Reveal } from './ui/Reveal.jsx';
 import { SectionHeading } from './ui/SectionHeading.jsx';
 import { Shape } from './ui/Shapes.jsx';
 
-/** Founder initials for the avatar circle, e.g. "Maya Okafor" -> "MO". */
+/** Up to two initials for the avatar tile, e.g. "Aloy Thai Eatery" -> "AT". */
 const initials = (name) =>
   name
     .split(' ')
+    .slice(0, 2)
     .map((part) => part[0])
     .join('');
+
+/** Star rating with a text equivalent for screen readers. */
+function Stars({ rating }) {
+  return (
+    <p className="flex items-center gap-0.5" role="img" aria-label={`${rating} out of 5 stars`}>
+      {Array.from({ length: 5 }, (_, i) => (
+        <Star
+          key={i}
+          className={`h-5 w-5 ${i < rating ? 'fill-sunny-dark text-sunny-dark' : 'text-sand-dark'}`}
+          aria-hidden="true"
+        />
+      ))}
+    </p>
+  );
+}
 
 /** Each card gets its own accent so the grid feels lively but still balanced. */
 const ACCENTS = [
@@ -22,6 +35,7 @@ const ACCENTS = [
   { avatar: 'bg-ink text-white', bar: 'bg-ink' },
 ];
 
+/** Real Google reviews for featured local businesses (section id stays #makers for the nav link). */
 export function MakerSpotlight() {
   return (
     <section id="makers" aria-labelledby="makers-heading" className="bg-dots-light on-dark relative overflow-hidden bg-leaf py-20 sm:py-28">
@@ -33,25 +47,25 @@ export function MakerSpotlight() {
           id="makers-heading"
           inverted
           tone="sunny"
-          eyebrow="Local Makers"
+          eyebrow="Local Favorites"
           title={
             <>
-              The small businesses <span className="text-sunny">behind</span> the box
+              Loved by <span className="text-sunny">locals</span>
             </>
           }
-          description="Every product is made by an independent local business, and most have fewer than ten employees. Meet a few of the makers who crafted pieces just for Marlowby."
+          description="Real 5-star reviews for a few of the independent businesses featured in our city boxes."
         />
 
         <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {makers.map((maker, index) => {
+          {reviews.map((review, index) => {
             const accent = ACCENTS[index % ACCENTS.length];
             return (
               <Reveal
                 as="article"
-                key={maker.id}
+                key={review.id}
                 delay={(index % 2) * 120}
-                id={`maker-${maker.id}`}
-                aria-labelledby={`maker-${maker.id}-name`}
+                id={`review-${review.id}`}
+                aria-labelledby={`review-${review.id}-name`}
                 className="card-lift relative flex scroll-mt-24 flex-col overflow-hidden rounded-[2rem] bg-cream p-6 sm:p-8"
               >
                 {/* Colored tab along the top edge */}
@@ -63,48 +77,53 @@ export function MakerSpotlight() {
                       className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl font-display text-xl font-bold ${accent.avatar}`}
                       aria-hidden="true"
                     >
-                      {initials(maker.founder)}
+                      {initials(review.business)}
                     </span>
                     <div className="min-w-0">
-                      <h3 id={`maker-${maker.id}-name`} className="font-display text-2xl font-bold text-ink">
-                        {maker.business}
+                      <h3 id={`review-${review.id}-name`} className="font-display text-2xl font-bold text-ink">
+                        {review.business}
                       </h3>
                       <p className="flex flex-wrap items-center gap-1 text-sm text-ink-soft">
                         <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                        {maker.location} · Since {maker.since}
+                        {review.location}
                       </p>
                     </div>
                   </div>
                   <span className="hidden shrink-0 rounded-full bg-leaf-light px-3 py-1 text-xs font-bold text-leaf-dark sm:inline-block">
-                    {categoryLabel(maker.category)}
+                    {review.type}
                   </span>
                 </header>
 
-                <figure className="relative mt-6 flex-1">
-                  <Quote className="absolute -top-1 -left-1 h-8 w-8 text-tomato/30" aria-hidden="true" />
-                  <blockquote className="relative pl-7 text-lg leading-relaxed font-medium text-ink">
-                    <p>{maker.quote}</p>
+                <div className="relative mt-6 flex-1">
+                  <Stars rating={review.rating} />
+                  <blockquote className="relative mt-3 pl-7 text-lg leading-relaxed font-medium text-ink">
+                    <Quote className="absolute -top-1 -left-1 h-6 w-6 text-tomato/30" aria-hidden="true" />
+                    <p>{review.quote}</p>
                   </blockquote>
-                  <figcaption className="mt-3 pl-7 text-sm font-semibold text-ink-soft">
-                    {maker.founder}, {maker.role}
-                  </figcaption>
-                </figure>
-
-                <div className="mt-6 flex items-center gap-3 rounded-2xl border-2 border-dashed border-tomato/40 bg-white p-4 transition duration-300 hover:border-tomato">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-tomato-light text-tomato-dark">
-                    <ItemIcon icon={maker.icon} />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="flex items-center gap-1.5 text-xs font-extrabold tracking-wide text-tomato-dark uppercase">
-                      <Gift className="h-3.5 w-3.5" aria-hidden="true" /> Made for Marlowby
-                    </p>
-                    <p className="font-semibold text-ink">{maker.item}</p>
-                  </div>
-                  <span className="shrink-0 text-sm font-bold text-ink-soft">
-                    <span className="sr-only">Retail value </span>
-                    {formatPrice(maker.itemValue)}
-                  </span>
                 </div>
+
+                <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t-2 border-dashed border-tomato/30 pt-4 text-sm font-semibold">
+                  <a
+                    href={review.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-tomato-dark underline-offset-4 hover:underline"
+                  >
+                    Visit website
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="sr-only">for {review.business} (opens in a new tab)</span>
+                  </a>
+                  <a
+                    href={review.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-leaf-dark underline-offset-4 hover:underline"
+                  >
+                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                    Read more on Google Maps
+                    <span className="sr-only">: {review.business} (opens in a new tab)</span>
+                  </a>
+                </p>
               </Reveal>
             );
           })}

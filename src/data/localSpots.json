@@ -1,11 +1,12 @@
 {
-  "generatedAt": "2026-12-15T05:57:59.862Z",
+  "generatedAt": "2026-12-16T01:42:57.859Z",
   "source": "OpenStreetMap via the Overpass API",
   "license": "ODbL: © OpenStreetMap contributors",
   "spots": {
     "kansas-city": [
       {
         "name": "Arthur Bryant's",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
           "barbecue"
@@ -22,7 +23,27 @@
         ]
       },
       {
+        "name": "Gates Bar.B.Q",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "american",
+          "barbecue"
+        ],
+        "matches": [
+          "BBQ & Smoked"
+        ],
+        "address": "1221 Brooklyn Avenue",
+        "website": "https://gatesbbq.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/1804645516",
+        "coords": [
+          -94.55577,
+          39.09842
+        ]
+      },
+      {
         "name": "Blip Coffee Roasters",
+        "group": "food",
         "kind": "cafe",
         "cuisine": [
           "coffee shop"
@@ -39,173 +60,151 @@
         ]
       },
       {
-        "name": "Cafe Cà Phê",
-        "kind": "cafe",
-        "cuisine": [
-          "coffee shop",
-          "tea"
-        ],
-        "matches": [
-          "Coffee & Tea"
-        ],
-        "address": "916 East 5th Street",
-        "website": "https://www.cafecaphe.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/11914097032",
+        "name": "ADHDIY",
+        "group": "culture",
+        "kind": "craft",
+        "cuisine": [],
+        "matches": [],
+        "address": "1501 West 12th Street",
+        "website": "https://www.adhdiycraftcafe.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/14135178779",
         "coords": [
-          -94.57248,
-          39.11049
+          -94.60259,
+          39.10011
         ]
       },
       {
-        "name": "Gates Bar.B.Q",
-        "kind": "restaurant",
-        "cuisine": [
-          "american",
-          "barbecue"
-        ],
-        "matches": [
-          "BBQ & Smoked"
-        ],
-        "address": "1221 Brooklyn Avenue",
-        "website": "https://gatesbbq.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/1804645516",
+        "name": "Mattie Rhodes Center",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "915 & 919 West 17th Street",
+        "website": "https://www.mattierhodes.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/11534694569",
         "coords": [
-          -94.55577,
-          39.09842
+          -94.59529,
+          39.09303
+        ]
+      },
+      {
+        "name": "Black Box Theatre",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "1060 Union Avenue",
+        "website": "https://www.blackboxkc.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/450687227",
+        "coords": [
+          -94.59694,
+          39.10326
         ]
       }
     ],
     "chicago": [
       {
-        "name": "Do-Rite Donuts & Coffee",
-        "kind": "cafe",
-        "cuisine": [
-          "donut",
-          "coffee"
-        ],
-        "matches": [
-          "Breads & Pizza",
-          "Spice & Heat"
-        ],
-        "address": "181 North Morgan Street",
-        "website": "http://doritedonuts.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/5452994604",
-        "coords": [
-          -87.65198,
-          41.88535
-        ]
-      },
-      {
-        "name": "Alegrias Seafood Chicago",
+        "name": "Bonci Pizzeria",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
-          "mexican"
-        ],
-        "matches": [
-          "Spice & Heat"
-        ],
-        "address": "1024 North Ashland Avenue",
-        "website": "http://alegriasseafoodchicago.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/3575072897",
-        "coords": [
-          -87.66764,
-          41.90048
-        ]
-      },
-      {
-        "name": "Alhambra Palace",
-        "kind": "restaurant",
-        "cuisine": [
-          "middle eastern"
-        ],
-        "matches": [
-          "Spice & Heat"
-        ],
-        "address": "1240 West Randolph Street",
-        "website": "http://www.alhambrapalacerestaurant.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/5460698312",
-        "coords": [
-          -87.65824,
-          41.88461
-        ]
-      },
-      {
-        "name": "Cafe L'Appetito",
-        "kind": "cafe",
-        "cuisine": [
-          "italian",
-          "sandwich"
+          "pizza"
         ],
         "matches": [
           "Breads & Pizza"
         ],
-        "address": "30 East Huron Street",
-        "website": "https://www.lappetito.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/3617803834",
+        "address": "161 North Sangamon Street",
+        "website": "https://bonciusa.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/5249789676",
         "coords": [
-          -87.62662,
-          41.89504
+          -87.6508,
+          41.88484
+        ]
+      },
+      {
+        "name": "Bongiorno's Cucina Italiana & Pizzeria",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "pizza",
+          "italian"
+        ],
+        "matches": [
+          "Breads & Pizza"
+        ],
+        "address": "405 North Wabash Avenue",
+        "website": "http://www.bongiornoschicago.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3918941297",
+        "coords": [
+          -87.6259,
+          41.8897
+        ]
+      },
+      {
+        "name": "D'Amato's Bakery",
+        "group": "food",
+        "kind": "bakery",
+        "cuisine": [
+          "pizza"
+        ],
+        "matches": [
+          "Breads & Pizza"
+        ],
+        "address": "1124 West Grand Avenue",
+        "website": "https://damatoschicago.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/2789521360",
+        "coords": [
+          -87.65565,
+          41.89125
+        ]
+      },
+      {
+        "name": "ARC Gallery",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "1463 West Chicago Avenue",
+        "website": "https://www.arcgallery.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/14148527447",
+        "coords": [
+          -87.66481,
+          41.89593
+        ]
+      },
+      {
+        "name": "Woman Made Gallery",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": "2150 South Canalport Avenue",
+        "website": "https://womanmade.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/11148985205",
+        "coords": [
+          -87.65022,
+          41.8533
+        ]
+      },
+      {
+        "name": "Art of Imagination",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "1829 South Halsted Street",
+        "website": "https://artofimagination.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/9850357044",
+        "coords": [
+          -87.64647,
+          41.8572
         ]
       }
     ],
     "new-orleans": [
       {
-        "name": "Dué Market",
-        "kind": "cafe",
-        "cuisine": [
-          "italian",
-          "ice cream"
-        ],
-        "matches": [
-          "Coffee & Tea",
-          "Sweets & Treats"
-        ],
-        "address": "3306 Esplanade Avenue",
-        "website": "https://www.duemarket.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/14400916981",
-        "coords": [
-          -90.08515,
-          29.98057
-        ]
-      },
-      {
-        "name": "EnVie",
-        "kind": "cafe",
-        "cuisine": [
-          "cake",
-          "coffee shop"
-        ],
-        "matches": [
-          "Coffee & Tea",
-          "Sweets & Treats"
-        ],
-        "address": "1241 Decatur Street",
-        "website": "http://cafeenvie.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/332239446",
-        "coords": [
-          -90.05875,
-          29.96147
-        ]
-      },
-      {
-        "name": "Aroma Indian Cuisine",
-        "kind": "restaurant",
-        "cuisine": [
-          "indian"
-        ],
-        "matches": [
-          "Spice & Heat"
-        ],
-        "address": "3100 Magazine Street",
-        "website": "https://aromanolaindiancuisine.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/3348589963",
-        "coords": [
-          -90.0855,
-          29.92438
-        ]
-      },
-      {
         "name": "Bon Ton Cafe",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
           "cajun"
@@ -220,11 +219,92 @@
           -90.06808,
           29.94959
         ]
+      },
+      {
+        "name": "Cafe Beignet",
+        "group": "food",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop",
+          "breakfast"
+        ],
+        "matches": [
+          "Coffee & Tea"
+        ],
+        "address": "600 Decatur Street",
+        "website": "https://www.cafebeignet.com/locations",
+        "osmUrl": "https://www.openstreetmap.org/node/4725285989",
+        "coords": [
+          -90.06333,
+          29.95591
+        ]
+      },
+      {
+        "name": "Compère Lapin",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "creole",
+          "regional"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "535 Tchoupitoulas Street",
+        "website": "http://comperelapin.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3354874752",
+        "coords": [
+          -90.06728,
+          29.94788
+        ]
+      },
+      {
+        "name": "Antenna",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "3718 Saint Claude Avenue",
+        "website": "https://www.antenna.works/",
+        "osmUrl": "https://www.openstreetmap.org/node/10315494462",
+        "coords": [
+          -90.03761,
+          29.96594
+        ]
+      },
+      {
+        "name": "Antieau Gallery",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": "927 Royal Street",
+        "website": "https://antieaugallery.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3847818011",
+        "coords": [
+          -90.0629,
+          29.9602
+        ]
+      },
+      {
+        "name": "Louisiana Loom Works",
+        "group": "culture",
+        "kind": "weaver",
+        "cuisine": [],
+        "matches": [],
+        "address": "616 Chartres Street",
+        "website": "https://www.customragrugs.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3362351775",
+        "coords": [
+          -90.06425,
+          29.95687
+        ]
       }
     ],
     "boston": [
       {
         "name": "Aquapazza",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
           "seafood",
@@ -243,6 +323,7 @@
       },
       {
         "name": "Eddie V's Prime Seafood",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
           "seafood"
@@ -260,6 +341,7 @@
       },
       {
         "name": "Mike's Pastry",
+        "group": "food",
         "kind": "pastry",
         "cuisine": [
           "italian"
@@ -276,43 +358,52 @@
         ]
       },
       {
-        "name": "Union Square Donuts",
-        "kind": "fast_food",
-        "cuisine": [
-          "donut"
-        ],
-        "matches": [
-          "Sweets & Treats"
-        ],
-        "address": "20 Bow Street",
-        "website": "http://unionsquaredonuts.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/2488980563",
+        "name": "DTR Modern Galleries",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "167 Newbury Street",
+        "website": "http://www.dtrmodern.com/aboutus.php#Boston",
+        "osmUrl": "https://www.openstreetmap.org/node/7770903363",
         "coords": [
-          -71.09724,
-          42.38084
+          -71.07897,
+          42.3508
+        ]
+      },
+      {
+        "name": "Gather Here",
+        "group": "culture",
+        "kind": "craft",
+        "cuisine": [],
+        "matches": [],
+        "address": "1343 Cambridge Street",
+        "website": "https://gatherhereonline.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/8273449791",
+        "coords": [
+          -71.09996,
+          42.37371
+        ]
+      },
+      {
+        "name": "Make & Mend",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": "21 Hawkins Street",
+        "website": "https://makeandmendshop.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/11168767766",
+        "coords": [
+          -71.09815,
+          42.37969
         ]
       }
     ],
     "seattle": [
       {
-        "name": "Alexandra’s Macarons",
-        "kind": "cafe",
-        "cuisine": [
-          "macarons"
-        ],
-        "matches": [
-          "Coffee & Tea"
-        ],
-        "address": "1410 18th Avenue",
-        "website": "https://alexandrasmacarons.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/2375132080",
-        "coords": [
-          -122.30869,
-          47.61326
-        ]
-      },
-      {
         "name": "Analog Coffee",
+        "group": "food",
         "kind": "cafe",
         "cuisine": [
           "coffee shop"
@@ -329,7 +420,26 @@
         ]
       },
       {
+        "name": "Anchor & Bloom",
+        "group": "food",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop"
+        ],
+        "matches": [
+          "Coffee & Tea"
+        ],
+        "address": "2121 1st Avenue",
+        "website": "https://anchorbloomcafe.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/2327723374",
+        "coords": [
+          -122.34478,
+          47.61218
+        ]
+      },
+      {
         "name": "Anthony's Fish Bar",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
           "seafood"
@@ -346,60 +456,91 @@
         ]
       },
       {
-        "name": "Anthony's Pier 66",
-        "kind": "restaurant",
+        "name": "Psychedelic Lens",
+        "group": "culture",
+        "kind": "art",
         "cuisine": [
-          "seafood"
+          "coffee shop"
         ],
-        "matches": [
-          "Seafood"
-        ],
-        "address": "2201 Alaskan Way",
-        "website": "https://www.anthonys.com/restaurants/detail/anthonys-pier-66/",
-        "osmUrl": "https://www.openstreetmap.org/node/2127063769",
+        "matches": [],
+        "address": "230 6th Avenue North",
+        "website": "https://psychedeliclens.store/",
+        "osmUrl": "https://www.openstreetmap.org/node/2268991258",
         "coords": [
-          -122.34825,
-          47.61082
+          -122.34478,
+          47.62071
+        ]
+      },
+      {
+        "name": "12th Ave Arts",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "1620 12th Avenue",
+        "website": "https://www.blackboxoperations.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/2158761323",
+        "coords": [
+          -122.31667,
+          47.61572
+        ]
+      },
+      {
+        "name": "A/NT Gallery",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "305 Harrison Street",
+        "website": "https://www.antgallery.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/937416412",
+        "coords": [
+          -122.35299,
+          47.62276
         ]
       }
     ],
     "nashville": [
       {
-        "name": "Cinco de Mayo",
+        "name": "Hattie B's Hot Chicken",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
-          "mexican"
+          "chicken"
         ],
         "matches": [
           "Spice & Heat"
         ],
-        "address": "2032 West End Avenue",
-        "website": "https://www.cincodemayomexicanrestaurant.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/12200086783",
+        "address": "112 19th Avenue South",
+        "website": "http://hattieb.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/5511703496",
         "coords": [
-          -86.8011,
-          36.1507
+          -86.79662,
+          36.15149
         ]
       },
       {
-        "name": "Em & Me",
+        "name": "Only Chicken",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
-          "vietnamese"
+          "chicken",
+          "mediterranean"
         ],
         "matches": [
           "Spice & Heat"
         ],
-        "address": "1244 3rd Avenue North",
-        "website": "https://emandmecafe.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/14221062601",
+        "address": "2127 Belcourt Avenue",
+        "website": "https://onlychickentn.net/",
+        "osmUrl": "https://www.openstreetmap.org/way/764679397",
         "coords": [
-          -86.78619,
-          36.17773
+          -86.80323,
+          36.13666
         ]
       },
       {
         "name": "Cocorico Bakery & Café",
+        "group": "food",
         "kind": "bakery",
         "cuisine": [],
         "matches": [
@@ -414,41 +555,52 @@
         ]
       },
       {
-        "name": "d'Andrews Bakery",
-        "kind": "bakery",
+        "name": "BW Gallery",
+        "group": "culture",
+        "kind": "gallery",
         "cuisine": [],
-        "matches": [
-          "Sweets & Treats"
-        ],
-        "address": "555 Church Street",
-        "website": "https://dandrewsbakery.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/6314914102",
+        "matches": [],
+        "address": "1911 4th Avenue South",
+        "website": "https://bwgallery.business.site/",
+        "osmUrl": "https://www.openstreetmap.org/node/5176685584",
         "coords": [
-          -86.78098,
-          36.16263
+          -86.75811,
+          36.13252
+        ]
+      },
+      {
+        "name": "Drkmttr Collective",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "1111 Dickerson Pike",
+        "website": "https://www.drkmttrcollective.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/874820374",
+        "coords": [
+          -86.77255,
+          36.19092
+        ]
+      },
+      {
+        "name": "Fort Houston Artisan Support Project",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": "217 Willow Street",
+        "website": "https://www.forthoustonartisansupportproject.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/8329606817",
+        "coords": [
+          -86.75452,
+          36.1544
         ]
       }
     ],
     "philadelphia": [
       {
-        "name": "Adobe Cafe",
-        "kind": "restaurant",
-        "cuisine": [
-          "pizza"
-        ],
-        "matches": [
-          "Breads & Pizza"
-        ],
-        "address": "1919 East Passyunk Avenue",
-        "website": "https://www.myadobecafe.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/3629235052",
-        "coords": [
-          -75.16769,
-          39.9261
-        ]
-      },
-      {
         "name": "All Day Hoagies and Ice Cream",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
           "ice cream",
@@ -466,25 +618,27 @@
         ]
       },
       {
-        "name": "FRIEDA",
-        "kind": "cafe",
+        "name": "Angelo's Pizzeria",
+        "group": "food",
+        "kind": "restaurant",
         "cuisine": [
-          "coffee shop",
-          "bakery"
+          "pizza",
+          "sandwich"
         ],
         "matches": [
           "Breads & Pizza"
         ],
-        "address": "320 Walnut Street",
-        "website": "https://friedaforgenerations.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/6223870595",
+        "address": "736 South 9th Street",
+        "website": "https://angelosphl.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/7142841685",
         "coords": [
-          -75.14705,
-          39.9471
+          -75.15758,
+          39.9407
         ]
       },
       {
         "name": "Grindcore House",
+        "group": "food",
         "kind": "cafe",
         "cuisine": [
           "coffee",
@@ -500,24 +654,85 @@
           -75.15186,
           39.92903
         ]
+      },
+      {
+        "name": "Arch Enemy Arts",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "109 Arch Street",
+        "website": "https://www.archenemyarts.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/12188327106",
+        "coords": [
+          -75.14215,
+          39.95191
+        ]
+      },
+      {
+        "name": "Pulpery",
+        "group": "culture",
+        "kind": "craft",
+        "cuisine": [],
+        "matches": [],
+        "address": "56 North 3rd Street",
+        "website": "https://www.pulpery.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/12230705118",
+        "coords": [
+          -75.14544,
+          39.95173
+        ]
+      },
+      {
+        "name": "South Street Art Mart",
+        "group": "culture",
+        "kind": "handicraft",
+        "cuisine": [],
+        "matches": [],
+        "address": "530 South 4th Street",
+        "website": "http://southstreetartmart.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/14092820201",
+        "coords": [
+          -75.14925,
+          39.94181
+        ]
       }
     ],
     "denver": [
       {
-        "name": "Aloy Modern Thai",
+        "name": "Chivi's",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
-          "thai"
+          "mexican"
         ],
         "matches": [
           "Spice & Heat"
         ],
-        "address": "2134 Larimer Street",
-        "website": "https://www.aloythai.com/modern-thai/",
-        "osmUrl": "https://www.openstreetmap.org/node/4709170903",
+        "address": "2101 East Colfax Avenue",
+        "website": "https://chivistacos.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/13278998325",
         "coords": [
-          -104.99057,
-          39.75434
+          -104.96177,
+          39.74023
+        ]
+      },
+      {
+        "name": "D'Corazon",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "mexican"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "1530 Blake Street",
+        "website": "https://www.dcorazonrestaurant.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/1333952029",
+        "coords": [
+          -104.99953,
+          39.75004
         ]
       },
       {
@@ -535,95 +750,56 @@
         "coords": [
           -104.98456,
           39.72748
-        ]
+        ],
+        "group": "food"
       },
       {
-        "name": "Sesame Sandwiches",
-        "kind": "cafe",
-        "cuisine": [
-          "vietnamese"
-        ],
-        "matches": [
-          "Spice & Heat"
-        ],
-        "address": "1432 East 22nd Avenue",
-        "website": "https://www.welovesesame.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/13087486916",
-        "coords": [
-          -104.96998,
-          39.74934
-        ]
-      },
-      {
-        "name": "Aviano Coffee",
-        "kind": "cafe",
-        "cuisine": [
-          "coffee shop"
-        ],
+        "name": "celebrateME!",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
         "matches": [],
-        "address": "244 Detroit Street",
-        "website": "https://www.avianocoffee.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/1068489057",
+        "address": "210 South Broadway",
+        "website": "https://www.celebratemeevents.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/13238818458",
         "coords": [
-          -104.95436,
-          39.72037
+          -104.98731,
+          39.71274
+        ]
+      },
+      {
+        "name": "Colorado Photographic Arts Center",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "1200 Lincoln Street",
+        "website": "https://cpacphoto.org/",
+        "osmUrl": "https://www.openstreetmap.org/way/154429753",
+        "coords": [
+          -104.98574,
+          39.73558
+        ]
+      },
+      {
+        "name": "Dark White Gallery",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "837 Santa Fe Drive",
+        "website": "https://darkwhitegallery.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3496510931",
+        "coords": [
+          -104.99883,
+          39.72967
         ]
       }
     ],
     "miami": [
       {
-        "name": "Azucar Ice Cream Company",
-        "kind": "restaurant",
-        "cuisine": [
-          "ice cream"
-        ],
-        "matches": [
-          "Sweets & Treats"
-        ],
-        "address": "1503 Southwest 8th Street",
-        "website": "https://www.azucaricecream.com/location/azucar-ice-cream-miami-fl/",
-        "osmUrl": "https://www.openstreetmap.org/node/3243659271",
-        "coords": [
-          -80.21965,
-          25.76584
-        ]
-      },
-      {
-        "name": "Capital One Café at Brickell",
-        "kind": "cafe",
-        "cuisine": [
-          "coffee shop"
-        ],
-        "matches": [
-          "Coffee & Tea"
-        ],
-        "address": "850 South Miami Avenue",
-        "website": "https://www.capitalone.com/local/southflorida-brickell/",
-        "osmUrl": "https://www.openstreetmap.org/node/6010863676",
-        "coords": [
-          -80.19361,
-          25.76565
-        ]
-      },
-      {
-        "name": "Cortadito Coffee House",
-        "kind": "cafe",
-        "cuisine": [
-          "coffee shop"
-        ],
-        "matches": [
-          "Coffee & Tea"
-        ],
-        "address": "800 Brickell Avenue suite 105",
-        "website": "https://cortaditocoffeehouse.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/13119552527",
-        "coords": [
-          -80.19115,
-          25.7656
-        ]
-      },
-      {
         "name": "Rosetta Bakery",
+        "group": "food",
         "kind": "bakery",
         "cuisine": [],
         "matches": [
@@ -636,11 +812,109 @@
           -80.19345,
           25.76589
         ]
+      },
+      {
+        "name": "La Esquina del Pan con Bistec",
+        "group": "food",
+        "kind": "bakery",
+        "cuisine": [],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "1190 West Flagler Street",
+        "website": "https://www.elpanconbistec.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/6055664320",
+        "coords": [
+          -80.21447,
+          25.77331
+        ]
+      },
+      {
+        "name": "El Atlacatl",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "latin american",
+          "salvadoran"
+        ],
+        "matches": [],
+        "address": "466 Southwest 17th Avenue",
+        "website": "http://orderelatlacatl.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/6082717129",
+        "coords": [
+          -80.22283,
+          25.76869
+        ]
+      },
+      {
+        "name": "Anthony Liggins Gallery 88",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "237 20th Street",
+        "website": "https://anthonyliggins.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/5770386029",
+        "coords": [
+          -80.13115,
+          25.79572
+        ]
+      },
+      {
+        "name": "Superblue Miami",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "1101 Northwest 23rd Street",
+        "website": "https://www.superblue.com/miami/",
+        "osmUrl": "https://www.openstreetmap.org/node/11346739876",
+        "coords": [
+          -80.21449,
+          25.79931
+        ]
       }
     ],
     "minneapolis": [
       {
+        "name": "Liido Restaurant",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "somali"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "128 West Lake Street",
+        "website": "https://liidomn.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/12184575730",
+        "coords": [
+          -93.28108,
+          44.94876
+        ]
+      },
+      {
+        "name": "Dilla's Ethiopian Restaurant",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "ethiopian"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "1813 Riverside Avenue",
+        "website": "https://dillasethiopianrestaurant.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3429589748",
+        "coords": [
+          -93.24654,
+          44.96976
+        ]
+      },
+      {
         "name": "Baba's Hummus House & Mana'eesh Bakery",
+        "group": "food",
         "kind": "cafe",
         "cuisine": [
           "middle eastern",
@@ -658,59 +932,52 @@
         ]
       },
       {
-        "name": "Banh Mi House",
-        "kind": "restaurant",
-        "cuisine": [
-          "vietnamese"
-        ],
-        "matches": [
-          "Spice & Heat"
-        ],
-        "address": "1024 Washington Avenue South;Washington Ave S",
-        "website": "https://www.banhmihouse.co/",
-        "osmUrl": "https://www.openstreetmap.org/node/12793964538",
-        "coords": [
-          -93.25368,
-          44.97588
-        ]
-      },
-      {
-        "name": "Caravelle Restaurant",
-        "kind": "restaurant",
-        "cuisine": [
-          "chinese",
-          "vietnamese"
-        ],
-        "matches": [
-          "Spice & Heat"
-        ],
-        "address": "2529 Nicollet Avenue",
-        "website": "https://www.caravellempls.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/4619841619",
-        "coords": [
-          -93.27766,
-          44.95629
-        ]
-      },
-      {
-        "name": "Backstory Coffee",
-        "kind": "cafe",
-        "cuisine": [
-          "coffee shop"
-        ],
+        "name": "Form + Content Gallery",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
         "matches": [],
-        "address": "528 North Washington Avenue",
-        "website": "https://backstory.coffee/",
-        "osmUrl": "https://www.openstreetmap.org/node/10261058580",
+        "address": "210 North 2nd Street",
+        "website": "https://www.formandcontent.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/13708729597",
         "coords": [
-          -93.27513,
-          44.98666
+          -93.27029,
+          44.98496
+        ]
+      },
+      {
+        "name": "Grey Fox Pottery",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": "215 Southeast 6th Street",
+        "website": "https://greyfoxpottery.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/13310237001",
+        "coords": [
+          -93.25032,
+          44.98913
+        ]
+      },
+      {
+        "name": "Highpoint Center for Printmaking",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "912 West Lake Street",
+        "website": "https://www.highpointprintmaking.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/5334193687",
+        "coords": [
+          -93.29148,
+          44.9485
         ]
       }
     ],
     "san-francisco": [
       {
         "name": "Anchor Oyster Bar",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
           "seafood"
@@ -727,7 +994,26 @@
         ]
       },
       {
+        "name": "Pacific Catch",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "seafood"
+        ],
+        "matches": [
+          "Seafood"
+        ],
+        "address": "2027 Chestnut Street",
+        "website": "https://pacificcatch.com/location/marina/",
+        "osmUrl": "https://www.openstreetmap.org/node/2340007197",
+        "coords": [
+          -122.4367,
+          37.80064
+        ]
+      },
+      {
         "name": "Andersen Bakery",
+        "group": "food",
         "kind": "cafe",
         "cuisine": [
           "sandwich"
@@ -744,114 +1030,144 @@
         ]
       },
       {
-        "name": "Bar Crudo",
-        "kind": "restaurant",
-        "cuisine": [
-          "fish"
-        ],
-        "matches": [
-          "Seafood"
-        ],
-        "address": "655 Divisadero Street",
-        "website": "https://www.barcrudo.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/1369329145",
+        "name": "41ross",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "41 Ross Alley",
+        "website": "https://www.41ross.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/9398686060",
         "coords": [
-          -122.43813,
-          37.77571
+          -122.40742,
+          37.79557
         ]
       },
       {
-        "name": "Cafe Réveille",
-        "kind": "cafe",
-        "cuisine": [
-          "sandwich",
-          "coffee shop"
-        ],
-        "matches": [
-          "Breads & Pizza"
-        ],
-        "address": "201 Steiner Street",
-        "website": "https://www.cafereveille.com/lowerhaight",
-        "osmUrl": "https://www.openstreetmap.org/node/647656706",
+        "name": "Artillery AG",
+        "group": "culture",
+        "kind": "pottery",
+        "cuisine": [],
+        "matches": [],
+        "address": "2751 Mission Street",
+        "website": "https://www.artillery-ag.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/10717938777",
         "coords": [
-          -122.43207,
-          37.77106
+          -122.41837,
+          37.75307
+        ]
+      },
+      {
+        "name": "Clayroom",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "1431 17th Street",
+        "website": "https://www.clayroomsf.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/13127292304",
+        "coords": [
+          -122.39824,
+          37.76495
         ]
       }
     ],
     "savannah": [
       {
-        "name": "Back In The Day Bakery",
-        "kind": "cafe",
-        "cuisine": [
-          "bakery",
-          "coffee shop"
-        ],
-        "matches": [
-          "Sweets & Treats",
-          "Breads & Pizza"
-        ],
-        "address": null,
-        "website": "https://backinthedaybakery.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/11933939231",
-        "coords": [
-          -81.10144,
-          32.05462
-        ]
-      },
-      {
-        "name": "Pizzeria Vittoria Napoletana",
-        "kind": "restaurant",
-        "cuisine": [
-          "pizza"
-        ],
-        "matches": [
-          "Breads & Pizza"
-        ],
-        "address": "2411 De Soto Avenue",
-        "website": "https://www.vittoriapizzeria.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/7799378324",
-        "coords": [
-          -81.10201,
-          32.05475
-        ]
-      },
-      {
-        "name": "Screaming Mimi's",
-        "kind": "restaurant",
-        "cuisine": [
-          "pizza"
-        ],
-        "matches": [
-          "Breads & Pizza"
-        ],
-        "address": "513 East Oglethorpe Lane",
-        "website": "https://www.screaminmimispizza.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/3697289463",
-        "coords": [
-          -81.08751,
-          32.07485
-        ]
-      },
-      {
-        "name": "Savannah Bee Company",
-        "kind": "deli",
+        "name": "Savannah's Candy Kitchen",
+        "group": "food",
+        "kind": "confectionery",
         "cuisine": [],
         "matches": [
-          "Breads & Pizza"
+          "Sweets & Treats"
         ],
-        "address": "104 West Broughton Street",
-        "website": "https://savannahbee.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/2186774467",
+        "address": "225 East River Street",
+        "website": "https://www.savannahcandy.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3377444177",
         "coords": [
-          -81.09321,
-          32.07944
+          -81.08773,
+          32.08069
+        ]
+      },
+      {
+        "name": "River Street Sweets",
+        "group": "food",
+        "kind": "confectionery",
+        "cuisine": [],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "13 East River Street",
+        "website": "https://www.riverstreetsweets.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/208324757",
+        "coords": [
+          -81.09055,
+          32.08133
+        ]
+      },
+      {
+        "name": "Repeal 33 Bar & Restaurant",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "southern"
+        ],
+        "matches": [],
+        "address": "125 Martin Luther King Junior Boulevard",
+        "website": "https://repeal33savannah.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/11376131003",
+        "coords": [
+          -81.09784,
+          32.07949
+        ]
+      },
+      {
+        "name": "Gallery 209",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": "209 East River Street",
+        "website": "https://www.gallery209savannah.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3377444163",
+        "coords": [
+          -81.08812,
+          32.08079
+        ]
+      },
+      {
+        "name": "Jepson Center for the Arts",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "207 West York Street",
+        "website": "https://www.telfair.org/visit/jepson/",
+        "osmUrl": "https://www.openstreetmap.org/way/130209215",
+        "coords": [
+          -81.09508,
+          32.07801
+        ]
+      },
+      {
+        "name": "Stephen Kasun Fine Art Gallery",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "306 West Congress Street",
+        "website": "https://www.kasunstudio.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3372942082",
+        "coords": [
+          -81.09526,
+          32.08066
         ]
       }
     ],
     "burlington": [
       {
         "name": "Al's French Frys",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
           "american",
@@ -869,7 +1185,24 @@
         ]
       },
       {
+        "name": "American Flatbread Burlington Hearth",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "pizza"
+        ],
+        "matches": [],
+        "address": "115 Saint Paul Street",
+        "website": "https://americanflatbread.com/restaurants/burlington-vt/",
+        "osmUrl": "https://www.openstreetmap.org/node/13270805652",
+        "coords": [
+          -73.21424,
+          44.47658
+        ]
+      },
+      {
         "name": "Burlington Bagel Bakery",
+        "group": "food",
         "kind": "bakery",
         "cuisine": [
           "bagel"
@@ -886,58 +1219,70 @@
         ]
       },
       {
-        "name": "Myer's Bagel Bakery",
-        "kind": "bakery",
-        "cuisine": [
-          "bagel"
-        ],
-        "matches": [
-          "Sweets & Treats"
-        ],
-        "address": "408 Shelburne Road",
-        "website": "https://myersbagels.com/",
-        "osmUrl": "https://www.openstreetmap.org/way/353361405",
+        "name": "Alchemy Jewelry Arts",
+        "group": "culture",
+        "kind": "jeweller",
+        "cuisine": [],
+        "matches": [],
+        "address": "2 Howard Street",
+        "website": "https://www.alchemyjewelryarts.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3394691786",
         "coords": [
-          -73.20807,
-          44.45404
+          -73.2148,
+          44.46726
         ]
       },
       {
-        "name": "Lake Champlain Chocolates",
-        "kind": "confectionery",
+        "name": "BCA Center",
+        "group": "culture",
+        "kind": "gallery",
         "cuisine": [],
-        "matches": [
-          "Sweets & Treats"
-        ],
-        "address": "65 Church Street",
-        "website": "https://www.lakechamplainchocolates.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/2477228107",
+        "matches": [],
+        "address": "135 Church Street",
+        "website": "https://www.burlingtoncityarts.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/10203149554",
         "coords": [
-          -73.21282,
-          44.47845
+          -73.21273,
+          44.47661
+        ]
+      },
+      {
+        "name": "Frog Hollow",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": "85 Church Street",
+        "website": "https://www.froghollow.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/9678751040",
+        "coords": [
+          -73.21279,
+          44.47793
         ]
       }
     ],
     "memphis": [
       {
-        "name": "Gus's World Famous Fried Chicken",
+        "name": "Central BBQ",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
-          "chicken"
+          "barbecue"
         ],
         "matches": [
-          "Spice & Heat"
+          "BBQ & Smoked"
         ],
-        "address": "310 South Front Street",
-        "website": "https://www.gusfriedchicken.com/locations/downtown-memphis",
-        "osmUrl": "https://www.openstreetmap.org/node/1433957640",
+        "address": "147 East Butler Avenue",
+        "website": "https://eatcbq.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/222239760",
         "coords": [
-          -90.05788,
-          35.1383
+          -90.05718,
+          35.13378
         ]
       },
       {
         "name": "Charlie Vergos' Rendezvous",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
           "barbecue"
@@ -949,46 +1294,59 @@
         "website": "https://www.hogsfly.com/",
         "osmUrl": "https://www.openstreetmap.org/node/1741954346",
         "coords": [
-          -90.05158,
-          35.14344
+          -90.05155,
+          35.14337
         ]
       },
       {
-        "name": "Dr. Bean's Coffee and Tea Emporium",
+        "name": "Crazy Gander Coffee Company;Crazy Gander Coffee Co.",
+        "group": "food",
         "kind": "cafe",
         "cuisine": [
-          "coffee shop",
-          "tea"
-        ],
-        "matches": [],
-        "address": "387 South Main Street",
-        "website": "https://drbeanscoffee.com/cafe",
-        "osmUrl": "https://www.openstreetmap.org/node/13667958801",
-        "coords": [
-          -90.05824,
-          35.13593
-        ]
-      },
-      {
-        "name": "Tamp and Tap",
-        "kind": "cafe",
-        "cuisine": [
-          "breakfast",
           "coffee shop"
         ],
         "matches": [],
-        "address": "122 Gayoso Avenue",
-        "website": "https://tampandtap.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/6025998786",
+        "address": "150 Madison Avenue",
+        "website": "https://crazygander.com/;https://www.crazygander.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/13944045901",
         "coords": [
-          -90.05327,
-          35.14194
+          -90.05104,
+          35.14484
+        ]
+      },
+      {
+        "name": "Crosstown Arts",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "1350 Concourse Avenue",
+        "website": "https://crosstownarts.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/7799231198",
+        "coords": [
+          -90.01303,
+          35.15264
+        ]
+      },
+      {
+        "name": "OOTHOON'S",
+        "group": "culture",
+        "kind": "gift",
+        "cuisine": [],
+        "matches": [],
+        "address": "410 North Cleveland Street",
+        "website": "https://oothoons.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/8845817582",
+        "coords": [
+          -90.01405,
+          35.14991
         ]
       }
     ],
     "los-angeles": [
       {
         "name": "505 La Fogat",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
           "mexican"
@@ -1005,24 +1363,27 @@
         ]
       },
       {
-        "name": "Bavel",
+        "name": "BROKEN MOUTH",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
-          "middle eastern"
+          "american",
+          "asian"
         ],
         "matches": [
           "Spice & Heat"
         ],
-        "address": "500 Mateo Street",
-        "website": "https://baveldtla.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/5953394925",
+        "address": "718 South Los Angeles Street",
+        "website": "https://www.eatbrokenmouth.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/13091916304",
         "coords": [
-          -118.23272,
-          34.04144
+          -118.25074,
+          34.04266
         ]
       },
       {
         "name": "Placita Cafe",
+        "group": "food",
         "kind": "cafe",
         "cuisine": [
           "mexican"
@@ -1039,59 +1400,52 @@
         ]
       },
       {
-        "name": "Alfred Coffee",
-        "kind": "cafe",
-        "cuisine": [
-          "pie",
-          "coffee"
-        ],
+        "name": "Blooming Art",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
         "matches": [],
-        "address": "714 Traction Avenue",
-        "website": "https://locations.alfred.la/arts-district",
-        "osmUrl": "https://www.openstreetmap.org/way/427628873",
+        "address": "129 Japanese Village Plaza Mall",
+        "website": "https://bloomingartgallery.square.site/home",
+        "osmUrl": "https://www.openstreetmap.org/node/10830937669",
         "coords": [
-          -118.23644,
-          34.04531
+          -118.24044,
+          34.04902
+        ]
+      },
+      {
+        "name": "Eastern Projects",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "900 North Broadway",
+        "website": "https://www.easternprojectsgallery.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/14488302585",
+        "coords": [
+          -118.23721,
+          34.06408
+        ]
+      },
+      {
+        "name": "Still Life Studio",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "588 Mateo Street",
+        "website": "https://still-life-studio.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/13585920501",
+        "coords": [
+          -118.23262,
+          34.03879
         ]
       }
     ],
     "providence": [
       {
-        "name": "Cafe La France",
-        "kind": "cafe",
-        "cuisine": [
-          "coffee shop"
-        ],
-        "matches": [
-          "Coffee & Tea"
-        ],
-        "address": "100 Gaspee Street",
-        "website": "https://www.cafelafrance.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/11786174396",
-        "coords": [
-          -71.41341,
-          41.82907
-        ]
-      },
-      {
-        "name": "Coffee Exchange",
-        "kind": "cafe",
-        "cuisine": [
-          "coffee shop"
-        ],
-        "matches": [
-          "Coffee & Tea"
-        ],
-        "address": "207 Wickenden Street",
-        "website": "https://www.thecoffeeexchange.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/3221216661",
-        "coords": [
-          -71.3991,
-          41.8193
-        ]
-      },
-      {
         "name": "Fish Co.",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
           "seafood"
@@ -1108,132 +1462,219 @@
         ]
       },
       {
-        "name": "Pokeworks",
-        "kind": "restaurant",
-        "cuisine": [
-          "poke"
-        ],
+        "name": "Fearless Fish Market",
+        "group": "food",
+        "kind": "seafood",
+        "cuisine": [],
         "matches": [
           "Seafood"
         ],
-        "address": "212 Thayer Street",
-        "website": "https://pokeworks.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/10242936060",
+        "address": "721 Hope Street",
+        "website": "https://www.fearlessfishmarket.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/555769410",
         "coords": [
-          -71.40071,
-          41.82737
+          -71.39612,
+          41.84635
+        ]
+      },
+      {
+        "name": "Ciao Ciao",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "italian"
+        ],
+        "matches": [],
+        "address": "771 Hope Street",
+        "website": "https://ciaociaopvd.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/13711742701",
+        "coords": [
+          -71.39541,
+          41.84784
+        ]
+      },
+      {
+        "name": "Small Format",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [
+          "coffee shop",
+          "sandwich"
+        ],
+        "matches": [],
+        "address": "335 Wickenden Street",
+        "website": "https://www.smallformat.one/",
+        "osmUrl": "https://www.openstreetmap.org/node/11585361314",
+        "coords": [
+          -71.39633,
+          41.81951
+        ]
+      },
+      {
+        "name": "WaterFire Arts Center",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "475 Valley Street",
+        "website": "https://waterfire.org/",
+        "osmUrl": "https://www.openstreetmap.org/way/141543307",
+        "coords": [
+          -71.43309,
+          41.82884
+        ]
+      },
+      {
+        "name": "Books On the Square",
+        "group": "culture",
+        "kind": "books",
+        "cuisine": [],
+        "matches": [],
+        "address": "471 Angell Street",
+        "website": "https://www.booksq.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/340205563",
+        "coords": [
+          -71.38895,
+          41.82979
         ]
       }
     ],
     "salt-lake-city": [
       {
-        "name": "Alberto's",
+        "name": "Cucina",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
-          "mexican"
-        ],
-        "matches": [
-          "Spice & Heat"
-        ],
-        "address": "511 South 300 West",
-        "website": "https://www.albertosmex.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/2756093396",
-        "coords": [
-          -111.89911,
-          40.75816
-        ]
-      },
-      {
-        "name": "All Chay",
-        "kind": "restaurant",
-        "cuisine": [
-          "vietnamese"
-        ],
-        "matches": [
-          "Spice & Heat"
-        ],
-        "address": "1264 West 500 North",
-        "website": "https://all-chay.res-menu.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/489192578",
-        "coords": [
-          -111.92743,
-          40.78054
-        ]
-      },
-      {
-        "name": "All Purpose Bakehouse",
-        "kind": "cafe",
-        "cuisine": [
-          "coffee shop",
-          "bakery"
+          "sandwich",
+          "american"
         ],
         "matches": [
           "Sweets & Treats"
         ],
-        "address": "779 South 200 East",
-        "website": "https://www.apbakehouse.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/13447180957",
+        "address": "1026 East 2nd Avenue",
+        "website": "http://www.cucinadeli.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/2211697127",
         "coords": [
-          -111.88508,
-          40.75218
+          -111.85876,
+          40.77147
         ]
       },
       {
-        "name": "Dough Miner",
-        "kind": "cafe",
+        "name": "Vessel Kitchen",
+        "group": "food",
+        "kind": "restaurant",
         "cuisine": [
-          "pasty",
-          "donut"
+          "american",
+          "lebanese"
         ],
         "matches": [
-          "Sweets & Treats"
+          "Spice & Heat"
         ],
-        "address": "945 South 300 West",
-        "website": "https://doughminer.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/9917679561",
+        "address": "902 East 900 South",
+        "website": "https://www.vesselkitchen.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/7616870738",
         "coords": [
-          -111.89943,
-          40.74839
+          -111.86481,
+          40.75005
+        ]
+      },
+      {
+        "name": "Trolley Cottage Cafe",
+        "group": "food",
+        "kind": "cafe",
+        "cuisine": [
+          "french",
+          "american"
+        ],
+        "matches": [],
+        "address": "703 600 South",
+        "website": "https://www.trolleycottagecafe.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/10604975138",
+        "coords": [
+          -111.87071,
+          40.7566
+        ]
+      },
+      {
+        "name": "Art Cafe",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": "870 East 900 South",
+        "website": "https://artcafeslc.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/7100283761",
+        "coords": [
+          -111.86619,
+          40.74956
+        ]
+      },
+      {
+        "name": "Salt Lake Pottery Studio",
+        "group": "culture",
+        "kind": "pottery",
+        "cuisine": [],
+        "matches": [],
+        "address": "965 East 900 South",
+        "website": "https://saltlakepotterystudio.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/12770983203",
+        "coords": [
+          -111.86317,
+          40.75005
+        ]
+      },
+      {
+        "name": "Urban Arts Gallery",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "116 South Rio Grande Street",
+        "website": "https://www.urbanartsgallery.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/9335676387",
+        "coords": [
+          -111.90425,
+          40.76669
         ]
       }
     ],
     "asheville": [
       {
-        "name": "Addisae",
+        "name": "Biscuit Head",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
-          "ethiopian"
+          "breakfast"
         ],
-        "matches": [
-          "Spice & Heat"
-        ],
-        "address": "48 Commerce Street",
-        "website": "http://www.addissae.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/1681716037",
+        "matches": [],
+        "address": "417 Biltmore Avenue",
+        "website": "https://www.biscuitheads.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/5987516307",
         "coords": [
-          -82.55514,
-          35.59407
+          -82.55146,
+          35.58126
         ]
       },
       {
-        "name": "Andaaz",
+        "name": "Early Girl Eatery",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
-          "indian"
+          "breakfast",
+          "southern"
         ],
-        "matches": [
-          "Spice & Heat"
-        ],
-        "address": "15 Page Avenue",
-        "website": "https://www.andaazasheville.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/14079382401",
+        "matches": [],
+        "address": "444 Haywood Road",
+        "website": "https://earlygirleatery.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/8567413323",
         "coords": [
-          -82.55594,
-          35.59528
+          -82.58145,
+          35.57769
         ]
       },
       {
         "name": "Double D's Coffee & Desserts",
+        "group": "food",
         "kind": "cafe",
         "cuisine": [
           "coffee shop",
@@ -1251,27 +1692,54 @@
         ]
       },
       {
-        "name": "Farewell",
-        "kind": "cafe",
-        "cuisine": [
-          "coffee",
-          "pastry"
-        ],
-        "matches": [
-          "Sweets & Treats"
-        ],
-        "address": "11 Southside Avenue",
-        "website": "https://www.farewellavl.com/",
-        "osmUrl": "https://www.openstreetmap.org/way/832248105",
+        "name": "Kress Emporium",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "19 Patton Avenue",
+        "website": "https://www.thekressemporium.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/14113113656",
         "coords": [
-          -82.55247,
-          35.58835
+          -82.55278,
+          35.59493
+        ]
+      },
+      {
+        "name": "Squeaky Wheel Pottery Studio",
+        "group": "culture",
+        "kind": "pottery",
+        "cuisine": [],
+        "matches": [],
+        "address": "1 Roberts Street",
+        "website": "https://www.squeakywheelpottery.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/10795376858",
+        "coords": [
+          -82.56916,
+          35.59008
+        ]
+      },
+      {
+        "name": "Malaprop's",
+        "group": "culture",
+        "kind": "books",
+        "cuisine": [
+          "coffee shop"
+        ],
+        "matches": [],
+        "address": "55 Haywood Street",
+        "website": "https://www.malaprops.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/2456376879",
+        "coords": [
+          -82.55485,
+          35.59614
         ]
       }
     ],
     "portland-or": [
       {
         "name": "Farina Bakery",
+        "group": "food",
         "kind": "bakery",
         "cuisine": [
           "ice cream",
@@ -1291,6 +1759,7 @@
       },
       {
         "name": "Heart",
+        "group": "food",
         "kind": "cafe",
         "cuisine": [
           "coffee",
@@ -1309,45 +1778,70 @@
         ]
       },
       {
-        "name": "Azar Indulgences",
+        "name": "40 LBS Coffee Bar",
+        "group": "food",
         "kind": "cafe",
         "cuisine": [
-          "chocolate"
+          "coffee shop"
         ],
         "matches": [
-          "Coffee & Tea",
-          "Sweets & Treats"
+          "Coffee & Tea"
         ],
-        "address": "712 Southwest Salmon Street",
-        "website": "https://chocolate.azarindulgences.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/4026497197",
+        "address": "824 Southwest 2nd Avenue",
+        "website": "https://www.40lbscoffee.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/4563881380",
         "coords": [
-          -122.68098,
-          45.5173
+          -122.6749,
+          45.51695
         ]
       },
       {
-        "name": "Bar Loon",
-        "kind": "restaurant",
-        "cuisine": [
-          "regional",
-          "american"
-        ],
-        "matches": [
-          "Sweets & Treats"
-        ],
-        "address": "3326 Southeast Belmont Street",
-        "website": "https://www.barloonpdx.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/4563881375",
+        "name": "Adams and Ollman",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "418 Northwest 8th Avenue",
+        "website": "https://adamsandollman.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/6451204974",
         "coords": [
-          -122.63034,
-          45.51635
+          -122.6784,
+          45.52616
+        ]
+      },
+      {
+        "name": "Anansi Beat",
+        "group": "culture",
+        "kind": "musical_instrument",
+        "cuisine": [],
+        "matches": [],
+        "address": "3409 Southeast Belmont Street",
+        "website": "https://anansiafricandrums.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/13272994480",
+        "coords": [
+          -122.6293,
+          45.51658
+        ]
+      },
+      {
+        "name": "Annie Meyer",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": "2507 Southeast Clinton Street",
+        "website": "https://anniemeyerartwork.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/482785513",
+        "coords": [
+          -122.64015,
+          45.50353
         ]
       }
     ],
     "santa-fe": [
       {
         "name": "The New Baking Company",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
           "american",
@@ -1367,6 +1861,7 @@
       },
       {
         "name": "Tune Up Cafe",
+        "group": "food",
         "kind": "cafe",
         "cuisine": [
           "new mexican"
@@ -1385,6 +1880,7 @@
       },
       {
         "name": "Boultawn's Bagelry, Café & Gallery",
+        "group": "food",
         "kind": "cafe",
         "cuisine": [
           "bakery",
@@ -1403,27 +1899,52 @@
         ]
       },
       {
-        "name": "Alkemē",
-        "kind": "restaurant",
-        "cuisine": [
-          "taiwanese",
-          "vietnamese"
-        ],
-        "matches": [
-          "Spice & Heat"
-        ],
-        "address": "227 Don Gaspar Avenue",
-        "website": "https://alkeme-santafe.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/4743112840",
+        "name": "3 Studios Gallery",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "901 Canyon Road",
+        "website": "http://www.3studiosgallery.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/4576042790",
         "coords": [
-          -105.93975,
-          35.68543
+          -105.92333,
+          35.68011
+        ]
+      },
+      {
+        "name": "Argos Studio/Gallery",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "1012 Marquez Place",
+        "website": "https://tuesdaynightdrawing.com/about-tnd",
+        "osmUrl": "https://www.openstreetmap.org/node/12236469462",
+        "coords": [
+          -105.95073,
+          35.67539
+        ]
+      },
+      {
+        "name": "Hacer Santa Fe",
+        "group": "culture",
+        "kind": "craft",
+        "cuisine": [],
+        "matches": [],
+        "address": "311 Montezuma Avenue",
+        "website": "https://www.hacersantafe.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/6612584433",
+        "coords": [
+          -105.94465,
+          35.68493
         ]
       }
     ],
     "charleston": [
       {
         "name": "167 Raw Oyster Bar",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
           "seafood"
@@ -1441,6 +1962,7 @@
       },
       {
         "name": "A.W. Shuck's Seafood Shack",
+        "group": "food",
         "kind": "restaurant",
         "cuisine": [
           "seafood"
@@ -1457,39 +1979,1737 @@
         ]
       },
       {
-        "name": "Babas on Cannon",
+        "name": "East Bay Meeting House Bar & Cafe",
+        "group": "food",
         "kind": "cafe",
         "cuisine": [
-          "pastry",
-          "coffee shop"
+          "southern",
+          "dessert"
         ],
         "matches": [
           "Sweets & Treats"
         ],
-        "address": "11 Cannon Street",
-        "website": "https://www.babasoncannon.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/13021817948",
+        "address": "160 East Bay Street",
+        "website": "https://eastbaymeetinghouse.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/2022413611",
         "coords": [
-          -79.9413,
-          32.79164
+          -79.9269,
+          32.77841
         ]
       },
       {
-        "name": "Beech Café & Marketplace",
+        "name": "Anglin Smith Fine Art",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "9 Queen Street",
+        "website": "https://anglinsmith.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/12602177389",
+        "coords": [
+          -79.92814,
+          32.77845
+        ]
+      },
+      {
+        "name": "Needlepoint.Com",
+        "group": "culture",
+        "kind": "craft",
+        "cuisine": [],
+        "matches": [],
+        "address": "141 Broad Street",
+        "website": "https://needlepoint.com/pages/our-stores",
+        "osmUrl": "https://www.openstreetmap.org/node/12786848170",
+        "coords": [
+          -79.93568,
+          32.77591
+        ]
+      },
+      {
+        "name": "One of a Kind",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": "74 North Market Street",
+        "website": "https://oneofakindgallery.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/12623612414",
+        "coords": [
+          -79.92975,
+          32.78109
+        ]
+      }
+    ],
+    "milwaukee": [
+      {
+        "name": "Smokin' Jack's",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "barbecue"
+        ],
+        "matches": [
+          "BBQ & Smoked"
+        ],
+        "address": "2311 North Murray Avenue",
+        "website": "https://smokinjackbbq.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/6525559237",
+        "coords": [
+          -87.88577,
+          43.0605
+        ]
+      },
+      {
+        "name": "Speed Queen BBQ",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "barbecue"
+        ],
+        "matches": [
+          "BBQ & Smoked"
+        ],
+        "address": "1130 West Walnut Street",
+        "website": "https://speedqueenbbq.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/187711584",
+        "coords": [
+          -87.92647,
+          43.05301
+        ]
+      },
+      {
+        "name": "Cafe Colada",
+        "group": "food",
         "kind": "cafe",
         "cuisine": [
-          "poke",
-          "juice"
+          "coffee shop"
+        ],
+        "matches": [],
+        "address": "825 North Jefferson Street",
+        "website": "https://www.cafe-colada.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/12713002953",
+        "coords": [
+          -87.90581,
+          43.0418
+        ]
+      },
+      {
+        "name": "Jazz Gallery Center for the Arts",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "926 East Center Street",
+        "website": "https://jazzgallerycenterforarts.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/13569736953",
+        "coords": [
+          -87.89944,
+          43.06758
+        ]
+      },
+      {
+        "name": "JK Art House",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": "191 North Broadway",
+        "website": "https://www.jkarthouse.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/11931997056",
+        "coords": [
+          -87.9073,
+          43.03243
+        ]
+      },
+      {
+        "name": "Studio B & Co",
+        "group": "culture",
+        "kind": "craft",
+        "cuisine": [],
+        "matches": [],
+        "address": "2478 North Murray Avenue",
+        "website": "https://www.studiobandco.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/13290724083",
+        "coords": [
+          -87.8854,
+          43.06327
+        ]
+      }
+    ],
+    "austin": [
+      {
+        "name": "Rollin Smoke BBQ",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "barbecue",
+          "tex-mex"
+        ],
+        "matches": [
+          "BBQ & Smoked",
+          "Spice & Heat"
+        ],
+        "address": "1700 East Cesar Chavez Street",
+        "website": "https://rollinsmokeatxbbq.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/14393754264",
+        "coords": [
+          -97.72619,
+          30.25804
+        ]
+      },
+      {
+        "name": "Cherrywood Coffee House",
+        "group": "food",
+        "kind": "cafe",
+        "cuisine": [
+          "burger",
+          "breakfast"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "1400 E 38th 1/2 St.",
+        "website": "https://cherrywoodcoffeehouse.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/2507491258",
+        "coords": [
+          -97.71605,
+          30.29355
+        ]
+      },
+      {
+        "name": "Cisco's Restaurant Bakery & Bar",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "mexican"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "1511 East 6th Street",
+        "website": "https://www.ciscosaustin.com/home",
+        "osmUrl": "https://www.openstreetmap.org/way/379194296",
+        "coords": [
+          -97.72682,
+          30.26287
+        ]
+      },
+      {
+        "name": "Connelly Martin Gallery",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "1406 West 6th Street",
+        "website": "https://connellymartin.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/14250357301",
+        "coords": [
+          -97.76071,
+          30.27427
+        ]
+      },
+      {
+        "name": "Portland Leather Goods",
+        "group": "culture",
+        "kind": "handicraft",
+        "cuisine": [],
+        "matches": [],
+        "address": "1134 Sayers Street",
+        "website": "https://www.portlandleathergoods.com/pages/retail-stores/austin-tx",
+        "osmUrl": "https://www.openstreetmap.org/node/14070596601",
+        "coords": [
+          -97.75723,
+          30.27183
+        ]
+      },
+      {
+        "name": "dadaLab",
+        "group": "culture",
+        "kind": "atelier",
+        "cuisine": [],
+        "matches": [],
+        "address": "2008 Alexander Avenue",
+        "website": "https://www.dadalab.art/",
+        "osmUrl": "https://www.openstreetmap.org/way/509344030",
+        "coords": [
+          -97.71039,
+          30.28337
+        ]
+      }
+    ],
+    "new-york": [
+      {
+        "name": "Shelsky's of Brooklyn",
+        "group": "food",
+        "kind": "deli",
+        "cuisine": [
+          "sandwich",
+          "smoked fish"
+        ],
+        "matches": [
+          "Breads & Pizza",
+          "Sweets & Treats"
+        ],
+        "address": "141 Court Street",
+        "website": "https://www.shelskys.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/2524539361",
+        "coords": [
+          -73.99233,
+          40.68938
+        ]
+      },
+      {
+        "name": "Poppy's Cafe",
+        "group": "food",
+        "kind": "cafe",
+        "cuisine": [
+          "breakfast",
+          "sandwich"
+        ],
+        "matches": [
+          "Breads & Pizza",
+          "Sweets & Treats"
+        ],
+        "address": null,
+        "website": "https://www.poppysbrooklyn.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/1767282008",
+        "coords": [
+          -73.99214,
+          40.69957
+        ]
+      },
+      {
+        "name": "Artichoke Pizza",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "pizza"
+        ],
+        "matches": [
+          "Breads & Pizza"
+        ],
+        "address": "111 MacDougal Street",
+        "website": "https://www.artichokepizza.com/location/artichoke-basille-pizza-greenwich-village/",
+        "osmUrl": "https://www.openstreetmap.org/node/2550046876",
+        "coords": [
+          -74.00066,
+          40.72995
+        ]
+      },
+      {
+        "name": "125 Newbury",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "395 Broadway",
+        "website": "https://125newbury.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/13682884531",
+        "coords": [
+          -74.00278,
+          40.71858
+        ]
+      },
+      {
+        "name": "Brooklyn Clay industries (BCi)",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "103 Navy Yard Drive",
+        "website": "http://www.brooklynclayindustries.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/14385480001",
+        "coords": [
+          -73.974,
+          40.7005
+        ]
+      },
+      {
+        "name": "Chisholm Larsson Gallery",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": "145 8th Avenue",
+        "website": "https://www.chisholm-poster.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/7679342634",
+        "coords": [
+          -74.00121,
+          40.7419
+        ]
+      }
+    ],
+    "detroit": [
+      {
+        "name": "ChickP",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "middle eastern"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "110 Clifford Street",
+        "website": "https://www.chickpdetroit.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3838366357",
+        "coords": [
+          -83.05031,
+          42.33478
+        ]
+      },
+      {
+        "name": "Grandma Bobs Handmade Pizza",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "pizza"
+        ],
+        "matches": [
+          "Breads & Pizza"
+        ],
+        "address": "2135 Michigan Avenue",
+        "website": "https://www.grandmabobs.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/8127489315",
+        "coords": [
+          -83.07584,
+          42.33118
+        ]
+      },
+      {
+        "name": "James Oliver Corktown",
+        "group": "food",
+        "kind": "cafe",
+        "cuisine": [
+          "american",
+          "bagel"
+        ],
+        "matches": [
+          "Breads & Pizza",
+          "Sweets & Treats"
+        ],
+        "address": "1236 Michigan Avenue",
+        "website": "https://www.jamesolivercoffee.com/cafe",
+        "osmUrl": "https://www.openstreetmap.org/way/71849943",
+        "coords": [
+          -83.06295,
+          42.33178
+        ]
+      },
+      {
+        "name": "DuMouchelles",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "409 East Jefferson Avenue",
+        "website": "https://www.dumoart.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/8625901868",
+        "coords": [
+          -83.04091,
+          42.33058
+        ]
+      },
+      {
+        "name": "Max M. & Marjorie S. Fisher Music Center",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "3711 Woodward Avenue",
+        "website": "https://www.dso.org/",
+        "osmUrl": "https://www.openstreetmap.org/way/69021691",
+        "coords": [
+          -83.05949,
+          42.34894
+        ]
+      },
+      {
+        "name": "Michael Difazio Reclaim Artistry",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": null,
+        "website": "https://www.michaeldifazio.ca/",
+        "osmUrl": "https://www.openstreetmap.org/node/8503583267",
+        "coords": [
+          -83.00021,
+          42.32135
+        ]
+      }
+    ],
+    "baltimore": [
+      {
+        "name": "Loch Bar",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "seafood"
         ],
         "matches": [
           "Seafood"
         ],
-        "address": "475 East Bay Street",
-        "website": "https://www.beechrestaurants.com/",
-        "osmUrl": "https://www.openstreetmap.org/node/12921842839",
+        "address": "240 International Drive",
+        "website": "https://lochbar.com/baltimore/",
+        "osmUrl": "https://www.openstreetmap.org/node/13740587095",
         "coords": [
-          -79.93014,
-          32.78867
+          -76.6023,
+          39.28233
+        ]
+      },
+      {
+        "name": "Mama's on the Half Shell",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "seafood"
+        ],
+        "matches": [
+          "Seafood"
+        ],
+        "address": "2901 O'Donnell Street",
+        "website": "https://www.mamasonthehalfshell.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/5000428793",
+        "coords": [
+          -76.57526,
+          39.27995
+        ]
+      },
+      {
+        "name": "Adee's Coffee Roasters",
+        "group": "food",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop",
+          "ethiopian"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "1625 Fleet Street",
+        "website": "https://adeescoffee.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/13200737801",
+        "coords": [
+          -76.59404,
+          39.28439
+        ]
+      },
+      {
+        "name": "Current Space",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "421 North Howard Street",
+        "website": "https://currentspace.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/3432414613",
+        "coords": [
+          -76.61957,
+          39.2947
+        ]
+      },
+      {
+        "name": "Highlandtown Gallery",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": "248 South Conkling Street",
+        "website": "https://www.magnoliadesignsllc.com/HG/",
+        "osmUrl": "https://www.openstreetmap.org/way/336216058",
+        "coords": [
+          -76.5675,
+          39.28873
+        ]
+      },
+      {
+        "name": "SCRAP B-More",
+        "group": "culture",
+        "kind": "craft",
+        "cuisine": [],
+        "matches": [],
+        "address": "913 West Barre Street",
+        "website": "https://baltimore.scrapcreativereuse.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/13289940511",
+        "coords": [
+          -76.62745,
+          39.28244
+        ]
+      }
+    ],
+    "phoenix": [
+      {
+        "name": "Carolina's",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "mexican"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "1202 East Mohave Street",
+        "website": "https://carolinasmex.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/993748721",
+        "coords": [
+          -112.05603,
+          33.43151
+        ]
+      },
+      {
+        "name": "El Ranchero",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "mexican"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "1900 East McDowell Road",
+        "website": "http://www.elranchero-phoenix.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/124913858",
+        "coords": [
+          -112.04104,
+          33.46606
+        ]
+      },
+      {
+        "name": "aFlourshop",
+        "group": "food",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop",
+          "bakery"
+        ],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "803 North 7th Street",
+        "website": "https://www.aflourshop.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/11048645429",
+        "coords": [
+          -112.065,
+          33.45695
+        ]
+      },
+      {
+        "name": "Armstrong Prior Gallery",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "1824 East McDowell Road",
+        "website": "https://armstrong-prior.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/124913844",
+        "coords": [
+          -112.04256,
+          33.46605
+        ]
+      },
+      {
+        "name": "Mucho Mas Art Gallery",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": "1736 East McDowell Road",
+        "website": "https://www.muchomasartstudio.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/680758768",
+        "coords": [
+          -112.04403,
+          33.46607
+        ]
+      },
+      {
+        "name": "Arizona Latino Arts and Cultural Center",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "147 East Adams Street",
+        "website": "https://alacaz.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/9758051431",
+        "coords": [
+          -112.07151,
+          33.44913
+        ]
+      }
+    ],
+    "washington-dc": [
+      {
+        "name": "Axum Restaurant",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "ethiopian"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "1934 9th Street Northwest",
+        "website": "https://www.axumethiopianrestaurant.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/750467824",
+        "coords": [
+          -77.02427,
+          38.91657
+        ]
+      },
+      {
+        "name": "Das Ethiopian Cuisine",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "ethiopian"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "1201 28th Street Northwest",
+        "website": "https://dasethiopian.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/740272435",
+        "coords": [
+          -77.05687,
+          38.9054
+        ]
+      },
+      {
+        "name": "Zenobia Cafe",
+        "group": "food",
+        "kind": "cafe",
+        "cuisine": [
+          "middle eastern"
+        ],
+        "matches": [
+          "Spice & Heat",
+          "Coffee & Tea"
+        ],
+        "address": "1025 31st Street Northwest",
+        "website": "http://www.zenobialounge.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/806600885",
+        "coords": [
+          -77.06096,
+          38.90335
+        ]
+      },
+      {
+        "name": "All Fired Up",
+        "group": "culture",
+        "kind": "pottery",
+        "cuisine": [],
+        "matches": [],
+        "address": "3413 Connecticut Avenue Northwest",
+        "website": "https://allfiredupdc.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/91804358",
+        "coords": [
+          -77.05768,
+          38.93487
+        ]
+      },
+      {
+        "name": "Avocado",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "3336 M Street Northwest",
+        "website": "https://www.avocadogreenmattress.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/743376338",
+        "coords": [
+          -77.06708,
+          38.90494
+        ]
+      },
+      {
+        "name": "DC Arts Center",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "2438 18th Street Northwest",
+        "website": "https://www.dcartscenter.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/12228617595",
+        "coords": [
+          -77.04253,
+          38.92165
+        ]
+      }
+    ],
+    "houston": [
+      {
+        "name": "Candente",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "tex-mex"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "4306 Yoakum Boulevard",
+        "website": "https://www.candentehtx.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/12299496234",
+        "coords": [
+          -95.39291,
+          29.73424
+        ]
+      },
+      {
+        "name": "El Tiempo Cantina",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "tex-mex"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "322 Westheimer Road",
+        "website": "https://eltiempocantina.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/1036110479",
+        "coords": [
+          -95.38563,
+          29.74474
+        ]
+      },
+      {
+        "name": "Aladdin Mediterranean cuisine",
+        "kind": "restaurant",
+        "cuisine": [
+          "mediterranean",
+          "lebanese"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "912 Westheimer Road",
+        "website": "https://aladdinshouston.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/405213081",
+        "coords": [
+          -95.39107,
+          29.74487
+        ],
+        "group": "food"
+      },
+      {
+        "name": "Houston Center for Photography",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "1441 West Alabama Street",
+        "website": "https://hcponline.org/",
+        "osmUrl": "https://www.openstreetmap.org/way/425224086",
+        "coords": [
+          -95.39726,
+          29.73838
+        ]
+      },
+      {
+        "name": "Texas Art Asylum",
+        "group": "culture",
+        "kind": "craft",
+        "cuisine": [],
+        "matches": [],
+        "address": "1719 Live Oak St",
+        "website": "https://www.texasartasylum.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/14052126602",
+        "coords": [
+          -95.35565,
+          29.74287
+        ]
+      },
+      {
+        "name": "Lawndale Art Center",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "4912 Main Street",
+        "website": "https://lawndaleartcenter.org/",
+        "osmUrl": "https://www.openstreetmap.org/way/641369161",
+        "coords": [
+          -95.38668,
+          29.72995
+        ]
+      }
+    ],
+    "portland-me": [
+      {
+        "name": "DiMillo's",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "seafood"
+        ],
+        "matches": [
+          "Seafood"
+        ],
+        "address": "25 Long Wharf",
+        "website": "https://www.dimillos.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/30158699",
+        "coords": [
+          -70.25048,
+          43.65413
+        ]
+      },
+      {
+        "name": "Eventide Oyster Co",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "seafood"
+        ],
+        "matches": [
+          "Seafood"
+        ],
+        "address": "86 Middle Street",
+        "website": "https://www.eventideoysterco.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/4302469791",
+        "coords": [
+          -70.25122,
+          43.65944
+        ]
+      },
+      {
+        "name": "Free Range Fish & Lobster",
+        "group": "food",
+        "kind": "seafood",
+        "cuisine": [],
+        "matches": [
+          "Seafood"
+        ],
+        "address": "450 Commercial Street",
+        "website": "http://freerangefish.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/7171975416",
+        "coords": [
+          -70.25824,
+          43.64914
+        ]
+      },
+      {
+        "name": "Grant Wahlquist Gallery",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "30, 2Fl City Center",
+        "website": "https://www.grantwahlquist.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/5094931625",
+        "coords": [
+          -70.25789,
+          43.65712
+        ]
+      },
+      {
+        "name": "Electric Greenhouse",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "67 Brentwood Street",
+        "website": "https://www.charliehewittstudio.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/7170755911",
+        "coords": [
+          -70.29742,
+          43.67639
+        ]
+      },
+      {
+        "name": "Handiwork studio + market",
+        "group": "culture",
+        "kind": "craft",
+        "cuisine": [],
+        "matches": [],
+        "address": "199 Pleasant Avenue",
+        "website": "https://handiworkportland.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/571141443",
+        "coords": [
+          -70.29511,
+          43.67417
+        ]
+      }
+    ],
+    "cincinnati": [
+      {
+        "name": "Kantine Biergarten Eatery",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "german"
+        ],
+        "matches": [],
+        "address": "1220 Harrison Avenue",
+        "website": "https://www.facebook.com/kantineonwheels/",
+        "osmUrl": "https://www.openstreetmap.org/way/46704565",
+        "coords": [
+          -84.53747,
+          39.12354
+        ]
+      },
+      {
+        "name": "Lucky Dog OTR",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "chili"
+        ],
+        "matches": [],
+        "address": "1210 Main Street",
+        "website": "https://www.luckydogotr.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/5824600106",
+        "coords": [
+          -84.51161,
+          39.10959
+        ]
+      },
+      {
+        "name": "Carabello Coffee Company",
+        "group": "food",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop"
+        ],
+        "matches": [],
+        "address": "107 East 9th Street",
+        "website": "https://www.carabellocoffee.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/155758880",
+        "coords": [
+          -84.49008,
+          39.08856
+        ]
+      },
+      {
+        "name": "Contemporary Arts Center",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "44 East 6th Street",
+        "website": "https://www.contemporaryartscenter.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/12064456828",
+        "coords": [
+          -84.51214,
+          39.10283
+        ]
+      },
+      {
+        "name": "Indigo Hippo",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": "1334 Main Street",
+        "website": "https://www.indigohippo.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/12150642987",
+        "coords": [
+          -84.51192,
+          39.11082
+        ]
+      },
+      {
+        "name": "ArtsWave",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "20 East Central Parkway",
+        "website": "https://www.artswave.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/7623796891",
+        "coords": [
+          -84.51361,
+          39.10753
+        ]
+      }
+    ],
+    "boise": [
+      {
+        "name": "Ansots Basque Chorizos & Catering",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "basque"
+        ],
+        "matches": [],
+        "address": "560 West Main Street",
+        "website": "https://ansots.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/9583503537",
+        "coords": [
+          -116.20043,
+          43.6145
+        ]
+      },
+      {
+        "name": "Txikiteo",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "basque"
+        ],
+        "matches": [],
+        "address": "175 North 14th Street",
+        "website": "https://txikiteo.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/8331535783",
+        "coords": [
+          -116.21014,
+          43.61993
+        ]
+      },
+      {
+        "name": "The Roosevelt Market",
+        "group": "food",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop",
+          "ice cream"
+        ],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "311 North Elm Avenue",
+        "website": "https://www.therooseveltmarket.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/13161053801",
+        "coords": [
+          -116.18358,
+          43.61027
+        ]
+      },
+      {
+        "name": "Gallery 601",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "245 South Capitol Boulevard",
+        "website": "https://gallery601.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/6767074692",
+        "coords": [
+          -116.20473,
+          43.6142
+        ]
+      },
+      {
+        "name": "Boise Philharmonic Orchestra",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "516 South 9th Street",
+        "website": "https://boisephil.org/",
+        "osmUrl": "https://www.openstreetmap.org/way/492879305",
+        "coords": [
+          -116.20763,
+          43.61266
+        ]
+      },
+      {
+        "name": "Boise Pottery",
+        "group": "culture",
+        "kind": "pottery",
+        "cuisine": [],
+        "matches": [],
+        "address": "3831 West Chinden Boulevard",
+        "website": "https://boisepottery.com/",
+        "osmUrl": "https://www.openstreetmap.org/relation/18242765",
+        "coords": [
+          -116.24521,
+          43.62633
+        ]
+      }
+    ],
+    "san-antonio": [
+      {
+        "name": "Mi Tierra Cafe & Bakery",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "mexican",
+          "bakery"
+        ],
+        "matches": [
+          "Spice & Heat",
+          "Sweets & Treats"
+        ],
+        "address": "218 Produce Row",
+        "website": "https://www.mitierracafe.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/392689967",
+        "coords": [
+          -98.49988,
+          29.42492
+        ]
+      },
+      {
+        "name": "Anacacho Coffee & Cantina",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "american",
+          "tex-mex"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "300 East Travis Street",
+        "website": "https://www.anacachocoffeecantina.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/12857500786",
+        "coords": [
+          -98.4891,
+          29.4273
+        ]
+      },
+      {
+        "name": "CommonWealth Coffeehouse & Bakery",
+        "group": "food",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop",
+          "bakery"
+        ],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "611 Hemisfair Boulevard",
+        "website": "https://www.commonwealthcoffeehouse.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/162498730",
+        "coords": [
+          -98.4871,
+          29.41878
+        ]
+      },
+      {
+        "name": "La Calaca",
+        "group": "culture",
+        "kind": "pottery",
+        "cuisine": [],
+        "matches": [],
+        "address": "118 Fredericksburg Road",
+        "website": "https://www.lacalacapottery.com/shop/",
+        "osmUrl": "https://www.openstreetmap.org/node/13526366375",
+        "coords": [
+          -98.50441,
+          29.44271
+        ]
+      },
+      {
+        "name": "San Anto Cultural Arts Center",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "2118 El Paso St",
+        "website": "https://sananto.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/12044852473",
+        "coords": [
+          -98.52425,
+          29.42022
+        ]
+      },
+      {
+        "name": "San Angel Folk Art",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": null,
+        "website": "https://sanangelfolkart.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/928665332",
+        "coords": [
+          -98.49559,
+          29.40946
+        ]
+      }
+    ],
+    "pittsburgh": [
+      {
+        "name": "Atl Wing Spot",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "chicken",
+          "wings"
+        ],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": null,
+        "website": "http://atlwingspot.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/14404488518",
+        "coords": [
+          -79.95496,
+          40.43699
+        ]
+      },
+      {
+        "name": "Peppi's",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "sandwich"
+        ],
+        "matches": [],
+        "address": "927 Western Avenue",
+        "website": "http://www.peppisubs.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/4575674117",
+        "coords": [
+          -80.0175,
+          40.45166
+        ]
+      },
+      {
+        "name": "Grandpa Joe's Candy Shop",
+        "group": "food",
+        "kind": "confectionery",
+        "cuisine": [],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "2124 Penn Avenue",
+        "website": "https://grandpajoescandyshop.com/location/pittsburghs-strip-district/",
+        "osmUrl": "https://www.openstreetmap.org/node/6076721455",
+        "coords": [
+          -79.98234,
+          40.4521
+        ]
+      },
+      {
+        "name": "August Wilson Center for African American Culture",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "980 Liberty Avenue",
+        "website": "https://awaacc.org/",
+        "osmUrl": "https://www.openstreetmap.org/way/173167309",
+        "coords": [
+          -79.99585,
+          40.44318
+        ]
+      },
+      {
+        "name": "Carnegie Museum of Art",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "4400 Forbes Avenue",
+        "website": "https://carnegieart.org/",
+        "osmUrl": "https://www.openstreetmap.org/way/31899525",
+        "coords": [
+          -79.94926,
+          40.44367
+        ]
+      },
+      {
+        "name": "Future Tenant Art Space",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": "819 Penn Avenue",
+        "website": "http://www.futuretenant.org/",
+        "osmUrl": "https://www.openstreetmap.org/way/202674552",
+        "coords": [
+          -79.99869,
+          40.44385
+        ]
+      }
+    ],
+    "new-haven": [
+      {
+        "name": "Merkato",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "italian",
+          "sandwich"
+        ],
+        "matches": [
+          "Breads & Pizza",
+          "Coffee & Tea"
+        ],
+        "address": null,
+        "website": "https://skappomerkato.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/2921269868",
+        "coords": [
+          -72.92505,
+          41.30427
+        ]
+      },
+      {
+        "name": "BAR New Haven",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "pizza"
+        ],
+        "matches": [
+          "Breads & Pizza"
+        ],
+        "address": "254 Crown Street",
+        "website": "https://www.barnightclub.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/430030530",
+        "coords": [
+          -72.93026,
+          41.30618
+        ]
+      },
+      {
+        "name": "Atticus Bookstore Cafe",
+        "group": "food",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop",
+          "soup"
+        ],
+        "matches": [
+          "Breads & Pizza",
+          "Coffee & Tea"
+        ],
+        "address": "1082 Chapel Street",
+        "website": "https://www.atticusnhv.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/2373828306",
+        "coords": [
+          -72.93064,
+          41.30795
+        ]
+      },
+      {
+        "name": "Yale Center for British Art",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "1080 Chapel Street",
+        "website": "https://britishart.yale.edu/",
+        "osmUrl": "https://www.openstreetmap.org/way/139753883",
+        "coords": [
+          -72.93086,
+          41.3079
+        ]
+      },
+      {
+        "name": "Center for Collaborative Arts and Media",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "1120 Chapel Street",
+        "website": "https://ccam.yale.edu/",
+        "osmUrl": "https://www.openstreetmap.org/node/11606236065",
+        "coords": [
+          -72.93194,
+          41.30764
+        ]
+      },
+      {
+        "name": "City Gallery",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": "994 State Street",
+        "website": "http://www.city-gallery.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/2476950584",
+        "coords": [
+          -72.9095,
+          41.31592
+        ]
+      }
+    ],
+    "anchorage": [
+      {
+        "name": "ORSO",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "seafood"
+        ],
+        "matches": [
+          "Seafood"
+        ],
+        "address": "737 West 5th Avenue",
+        "website": "http://orsoalaska.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/4799146022",
+        "coords": [
+          -149.89616,
+          61.21769
+        ]
+      },
+      {
+        "name": "Simon and Seafort's",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "seafood",
+          "american"
+        ],
+        "matches": [
+          "Seafood"
+        ],
+        "address": "420 L Street",
+        "website": "https://www.simonandseaforts.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/2889334386",
+        "coords": [
+          -149.90463,
+          61.21802
+        ]
+      },
+      {
+        "name": "Fire Island Rustic Bakeshop",
+        "group": "food",
+        "kind": "bakery",
+        "cuisine": [],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "2530 East 16th Avenue",
+        "website": "https://www.fireislandbread.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/779980608",
+        "coords": [
+          -149.83412,
+          61.20589
+        ]
+      },
+      {
+        "name": "Dos Manos",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "1317 West Northern Lights Boulevard",
+        "website": "https://www.facebook.com/dosmanosgallery/",
+        "osmUrl": "https://www.openstreetmap.org/node/9885913873",
+        "coords": [
+          -149.90901,
+          61.19565
+        ]
+      },
+      {
+        "name": "Far North Yarn Co",
+        "group": "culture",
+        "kind": "craft",
+        "cuisine": [],
+        "matches": [],
+        "address": "751 suite 112 East 36th Avenue",
+        "website": "http://akfnyc.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/14145544501",
+        "coords": [
+          -149.86895,
+          61.1885
+        ]
+      },
+      {
+        "name": "Aurora Fine Art Gallery",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": null,
+        "website": "http://www.aurorafineart-alaska.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/4799122726",
+        "coords": [
+          -149.89582,
+          61.21771
+        ]
+      }
+    ],
+    "honolulu": [
+      {
+        "name": "Artizen by MW",
+        "group": "food",
+        "kind": "cafe",
+        "cuisine": [
+          "hawaiian"
+        ],
+        "matches": [
+          "Coffee & Tea"
+        ],
+        "address": "888 Kapiolani Boulevard",
+        "website": "https://artizenbymw.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/8492192235",
+        "coords": [
+          -157.85247,
+          21.29953
+        ]
+      },
+      {
+        "name": "Fujiya Hawai'i",
+        "group": "food",
+        "kind": "confectionery",
+        "cuisine": [
+          "japanese"
+        ],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "930 Hau'oli Street",
+        "website": "https://www.fujiyahawaii.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/10793814901",
+        "coords": [
+          -157.83297,
+          21.29525
+        ]
+      },
+      {
+        "name": "Helena's Hawaiian Food",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "local",
+          "hawaiian"
+        ],
+        "matches": [
+          "Seafood"
+        ],
+        "address": "1240 North School Street",
+        "website": "http://www.helenashawaiianfood.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/4415280199",
+        "coords": [
+          -157.86524,
+          21.33089
+        ]
+      },
+      {
+        "name": "GLZR",
+        "group": "culture",
+        "kind": "glaziery",
+        "cuisine": [],
+        "matches": [],
+        "address": "875 Waimanu Street",
+        "website": "https://www.glzr.co/",
+        "osmUrl": "https://www.openstreetmap.org/node/13568269076",
+        "coords": [
+          -157.85451,
+          21.29953
+        ]
+      },
+      {
+        "name": "Hawaiian Graphics",
+        "group": "culture",
+        "kind": "art",
+        "cuisine": [],
+        "matches": [],
+        "address": "1923 South Beretania Street",
+        "website": "https://www.hawaiiangraphics.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/1383311581",
+        "coords": [
+          -157.83077,
+          21.29665
+        ]
+      },
+      {
+        "name": "Native Books ma Nuʻuanu",
+        "group": "culture",
+        "kind": "books",
+        "cuisine": [],
+        "matches": [],
+        "address": "1164 Nuuanu Avenue",
+        "website": "https://www.nativebookshawaii.org/",
+        "osmUrl": "https://www.openstreetmap.org/node/14419633681",
+        "coords": [
+          -157.86101,
+          21.31177
+        ]
+      }
+    ],
+    "atlanta": [
+      {
+        "name": "Big Chicken",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "chicken"
+        ],
+        "matches": [
+          "Spice & Heat"
+        ],
+        "address": "351 Ferst Drive Northwest",
+        "website": "https://www.bigchicken.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/14224945530",
+        "coords": [
+          -84.39887,
+          33.77423
+        ]
+      },
+      {
+        "name": "Black Coffee ATL - Westside",
+        "group": "food",
+        "kind": "restaurant",
+        "cuisine": [
+          "coffee shop",
+          "tea"
+        ],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "1246 Allene Avenue Southwest",
+        "website": "https://blackcoffeeatlanta.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/14107789212",
+        "coords": [
+          -84.41086,
+          33.72094
+        ]
+      },
+      {
+        "name": "Café Intermezzo",
+        "group": "food",
+        "kind": "cafe",
+        "cuisine": [
+          "coffee shop",
+          "american"
+        ],
+        "matches": [
+          "Sweets & Treats"
+        ],
+        "address": "1065 Peachtree Street Northeast",
+        "website": "https://www.cafeintermezzo.com/midtown-atl-ga",
+        "osmUrl": "https://www.openstreetmap.org/node/13070138154",
+        "coords": [
+          -84.38365,
+          33.78332
+        ]
+      },
+      {
+        "name": "Paper and Clay",
+        "group": "culture",
+        "kind": "craft",
+        "cuisine": [],
+        "matches": [],
+        "address": "410 4th Street",
+        "website": "https://studentcenter.gatech.edu/paper-clay",
+        "osmUrl": "https://www.openstreetmap.org/node/9837493676",
+        "coords": [
+          -84.40099,
+          33.77481
+        ]
+      },
+      {
+        "name": "Zucot Gallery",
+        "group": "culture",
+        "kind": "arts_centre",
+        "cuisine": [],
+        "matches": [],
+        "address": "100 Centennial Olympic Park Drive",
+        "website": "https://www.zucotgallery.com/",
+        "osmUrl": "https://www.openstreetmap.org/node/11754487747",
+        "coords": [
+          -84.39889,
+          33.75223
+        ]
+      },
+      {
+        "name": "Art-Haus",
+        "group": "culture",
+        "kind": "gallery",
+        "cuisine": [],
+        "matches": [],
+        "address": "332 Ormond Street Southeast",
+        "website": "https://www.myart-haus.com/",
+        "osmUrl": "https://www.openstreetmap.org/way/751108586",
+        "coords": [
+          -84.37674,
+          33.73158
         ]
       }
     ]

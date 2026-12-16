@@ -12,7 +12,7 @@ export const plans = [
     recurring: false,
     shipping: 6.95,
     features: [
-      'This month’s city box, shipped once',
+      'Any city box you choose, shipped once',
       '5 full-size local goods',
       'Printed neighborhood guide',
       'Free handwritten gift note',
@@ -29,7 +29,7 @@ export const plans = [
     shipping: 0,
     popular: true,
     features: [
-      'A new city box every month',
+      'A new city box every month: pick it or let us surprise you',
       '5–7 full-size local goods',
       'Neighborhood guide + city playlist',
       'Free shipping, always',

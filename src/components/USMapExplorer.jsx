@@ -1,17 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { geoDistance } from 'd3-geo';
-import { Navigation, RotateCcw, Search, SearchX, Truck, X } from 'lucide-react';
+import { House, LoaderCircle, Navigation, RotateCcw, Search, SearchX, Truck, X } from 'lucide-react';
 import { CUISINES, HUB, REGIONS, cities, featuredCity, getCity } from '../data/citiesData.js';
 import { searchCities } from '../lib/search.js';
 import { sanitizeText } from '../lib/validation.js';
+import { lookupZip } from '../lib/zipLookup.js';
 import { CityDetailsPanel } from './map/CityDetailsPanel.jsx';
-import { USMap } from './map/USMap.jsx';
+import { USMap, isOnMap } from './map/USMap.jsx';
 import { Highlight } from './ui/Highlight.jsx';
 import { Marker } from './ui/Marker.jsx';
 import { SectionHeading } from './ui/SectionHeading.jsx';
 
 const EARTH_RADIUS_MILES = 3958.8;
-const STATUS_DOT = { past: 'bg-leaf', current: 'bg-tomato', upcoming: 'bg-white ring-2 ring-ink ring-inset' };
 
 /** Great-circle distance in miles between two places with [lon, lat] coordinates. */
 function milesBetween(a, b) {
@@ -52,15 +52,21 @@ function FilterPills({ label, options, value, onChange, tone = 'leaf' }) {
  * Featured Cities section: live search, region and cuisine filters, an interactive U.S. map
  * with an animated delivery route, a results list and the box details panel, all kept in sync.
  *
- * @param {{ onSubscribe: () => void }} props
+ * @param {{ onSubscribe: (cityId: string) => void }} props
  */
+/** Default starting point for every trip until a visitor enters their ZIP code. */
+const HUB_ORIGIN = { ...HUB, label: 'Marlowby Hub', description: `${HUB.name} (${HUB.state})` };
+
 export function USMapExplorer({ onSubscribe }) {
   const [query, setQuery] = useState('');
   const [region, setRegion] = useState('all');
   const [cuisine, setCuisine] = useState('All Cuisines');
   const [selectedId, setSelectedId] = useState(featuredCity.id);
-  const [previousPlace, setPreviousPlace] = useState(HUB); // where the current trip started
+  const [origin, setOrigin] = useState(HUB_ORIGIN); // where every trip starts
+  const [zipInput, setZipInput] = useState('');
+  const [zipStatus, setZipStatus] = useState({ state: 'idle', message: '' }); // 'idle' | 'loading' | 'error'
   const [started, setStarted] = useState(false);
+  const zipRequest = useRef(null);
 
   const mapRef = useRef(null);
   const searchRef = useRef(null);
@@ -87,11 +93,47 @@ export function USMapExplorer({ onSubscribe }) {
     return () => observer.disconnect();
   }, [started]);
 
+  // Cancel a ZIP lookup that's still running if the section unmounts.
+  useEffect(() => () => zipRequest.current?.abort(), []);
+
   function selectCity(id) {
     if (id === selectedId) return;
-    setPreviousPlace(selectedCity);
     setSelectedId(id);
     setStarted(true);
+  }
+
+  /** Looks up the visitor's ZIP and makes it the starting point for the van. */
+  async function handleZipSubmit(event) {
+    event.preventDefault();
+    zipRequest.current?.abort();
+    const controller = new AbortController();
+    zipRequest.current = controller;
+    setZipStatus({ state: 'loading', message: '' });
+    try {
+      const place = await lookupZip(zipInput, controller.signal);
+      if (!isOnMap(place.coords)) {
+        setZipStatus({ state: 'error', message: `ZIP ${place.zip} is outside the map. Try a ZIP in the 50 states.` });
+        return;
+      }
+      const name = sanitizeText(place.name, 60);
+      setOrigin({
+        id: `zip-${place.zip}`,
+        coords: place.coords,
+        label: `${name}, ${place.state}`,
+        description: `${name}, ${place.state} ${place.zip}`,
+      });
+      setZipStatus({ state: 'idle', message: '' });
+      setStarted(true);
+    } catch (error) {
+      if (error.name !== 'AbortError') setZipStatus({ state: 'error', message: error.message });
+    }
+  }
+
+  function resetOrigin() {
+    zipRequest.current?.abort();
+    setOrigin(HUB_ORIGIN);
+    setZipInput('');
+    setZipStatus({ state: 'idle', message: '' });
   }
 
   function resetFilters() {
@@ -101,7 +143,7 @@ export function USMapExplorer({ onSubscribe }) {
     searchRef.current?.focus();
   }
 
-  const miles = milesBetween(previousPlace, selectedCity);
+  const miles = milesBetween(origin, selectedCity);
 
   return (
     <section id="explore" aria-labelledby="explore-heading" className="relative overflow-hidden bg-white py-20 sm:py-28">
@@ -115,14 +157,14 @@ export function USMapExplorer({ onSubscribe }) {
               {cities.length} cities, <Marker>one map</Marker>
             </>
           }
-          description="Tap a city to send a box there. Search by city, state, cuisine or maker, or filter by region and flavor to see what’s inside every past and upcoming Marlowby box."
+          description="Tap a city to send a box there. Search by city, state, cuisine or business, or filter by region and flavor to see what’s inside. Every city box is available to order anytime."
         />
 
         {/* ---------- Search & filters ---------- */}
         <div className="mt-10 rounded-[2rem] border-2 border-sand-dark bg-cream p-4 sm:p-6">
           <form role="search" aria-label="Search city boxes" onSubmit={(event) => event.preventDefault()}>
             <label htmlFor="city-search" className="sr-only">
-              Search by city, state, cuisine or maker
+              Search by city, state, cuisine or business
             </label>
             <div className="relative">
               <Search className="pointer-events-none absolute top-1/2 left-5 h-5 w-5 -translate-y-1/2 text-ink-soft" aria-hidden="true" />
@@ -176,9 +218,61 @@ export function USMapExplorer({ onSubscribe }) {
         </div>
 
         {/* ---------- Map + list | details ---------- */}
-        <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-          <div className="min-w-0 space-y-6">
+        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+          {/* On desktop the city list grows to fill the column, so it lines up with the box panel. */}
+          <div className="flex min-w-0 flex-col gap-6">
             <div ref={mapRef} className="rounded-[2rem] border-2 border-sand-dark bg-white p-3 shadow-[0_8px_0_0_rgb(28_25_23_/_0.08)] sm:p-5">
+              {/* Starting point: the van drives from the visitor's ZIP code to the selected box city */}
+              <form onSubmit={handleZipSubmit} noValidate className="mb-3">
+                <label htmlFor="origin-zip" className="block text-sm font-bold text-ink">
+                  Start the route from your ZIP code
+                </label>
+                <div className="mt-1.5 flex flex-wrap gap-2">
+                  <div className="relative min-w-0 flex-1 basis-40">
+                    <House className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-ink-soft" aria-hidden="true" />
+                    <input
+                      id="origin-zip"
+                      type="text"
+                      inputMode="numeric"
+                      autoComplete="postal-code"
+                      maxLength={10}
+                      placeholder="e.g. 60614"
+                      value={zipInput}
+                      onChange={(event) => setZipInput(event.target.value.replace(/[^\d-]/g, ''))}
+                      aria-invalid={zipStatus.state === 'error'}
+                      aria-describedby="origin-zip-help"
+                      className="w-full rounded-full border-2 border-sand-dark bg-cream py-2.5 pr-4 pl-10 text-base text-ink placeholder:text-ink-soft/80 focus:border-ink focus:outline-none aria-[invalid=true]:border-tomato"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={zipStatus.state === 'loading'}
+                    className="btn-toy inline-flex items-center gap-2 rounded-full bg-tomato px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-tomato-dark disabled:cursor-wait disabled:opacity-80"
+                  >
+                    {zipStatus.state === 'loading' && <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />}
+                    Set start
+                  </button>
+                  {origin.id !== 'hub' && (
+                    <button
+                      type="button"
+                      onClick={resetOrigin}
+                      className="rounded-full border-2 border-sand-dark px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-ink"
+                    >
+                      Start from hub
+                    </button>
+                  )}
+                </div>
+                <p
+                  id="origin-zip-help"
+                  role={zipStatus.state === 'error' ? 'alert' : undefined}
+                  className={`mt-1.5 text-xs ${zipStatus.state === 'error' ? 'font-semibold text-tomato-dark' : 'text-ink-soft'}`}
+                >
+                  {zipStatus.state === 'error'
+                    ? zipStatus.message
+                    : 'Then tap a city. We look up your ZIP with the free Zippopotam.us service and don’t store it.'}
+                </p>
+              </form>
+
               {/* Live delivery tracker */}
               <div
                 className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-ink px-4 py-3 text-sm text-cream"
@@ -187,10 +281,10 @@ export function USMapExplorer({ onSubscribe }) {
               >
                 <span className="inline-flex items-center gap-2 font-bold">
                   <Truck className="h-4 w-4 text-tomato-light" aria-hidden="true" />
-                  {started ? 'Box en route' : 'Ready at the hub'}
+                  {started ? 'Box en route' : 'Ready to roll'}
                 </span>
                 <span className="min-w-0 flex-1">
-                  {previousPlace.id === 'hub' ? `${HUB.name} (${HUB.state})` : `${previousPlace.name}, ${previousPlace.state}`}
+                  {origin.description}
                   <span aria-hidden="true"> → </span>
                   <span className="sr-only"> to </span>
                   <strong>
@@ -212,6 +306,7 @@ export function USMapExplorer({ onSubscribe }) {
                   matchingIds={matchingIds}
                   selectedCity={selectedCity}
                   onSelect={selectCity}
+                  origin={origin}
                   started={started}
                 />
               </div>
@@ -219,13 +314,13 @@ export function USMapExplorer({ onSubscribe }) {
               {/* Legend */}
               <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 px-1 text-xs font-semibold text-ink-soft" aria-label="Map legend">
                 <li className="flex items-center gap-1.5">
-                  <span className="h-3 w-3 rounded-full bg-leaf" aria-hidden="true" /> Shipped
+                  <span className="h-3 w-3 rounded-full bg-leaf" aria-hidden="true" /> City box (available now)
                 </li>
                 <li className="flex items-center gap-1.5">
-                  <span className="h-3 w-3 rounded-full bg-tomato" aria-hidden="true" /> Now shipping
+                  <span className="h-3 w-3 rounded-full bg-tomato" aria-hidden="true" /> Selected city
                 </li>
                 <li className="flex items-center gap-1.5">
-                  <span className="h-3 w-3 rounded-full bg-white ring-2 ring-ink ring-inset" aria-hidden="true" /> Upcoming
+                  <span className="grid h-3.5 w-3.5 place-items-center rounded-full border-2 border-ink bg-sunny" aria-hidden="true" /> Starting point
                 </li>
                 <li className="flex items-center gap-1.5">
                   <Navigation className="h-3.5 w-3.5 rotate-90 text-ink" aria-hidden="true" /> Your box’s route
@@ -234,7 +329,7 @@ export function USMapExplorer({ onSubscribe }) {
             </div>
 
             {/* Results list: a keyboard- and screen-reader-friendly way to pick a city */}
-            <div className="rounded-[2rem] bg-white p-4 shadow-xl shadow-ink/5 sm:p-5">
+            <div className="flex flex-col rounded-[2rem] bg-white p-4 shadow-xl shadow-ink/5 sm:p-5 lg:flex-1">
               <h3 className="px-1 font-display text-xl font-semibold text-ink">
                 {isFiltering ? 'Matching cities' : 'All cities'}{' '}
                 <span className="font-sans text-sm font-semibold text-ink-soft">({results.length})</span>
@@ -255,7 +350,7 @@ export function USMapExplorer({ onSubscribe }) {
                   </button>
                 </div>
               ) : (
-                <ul className="mt-3 grid max-h-80 grid-cols-1 gap-2 overflow-y-auto p-1 sm:grid-cols-2">
+                <ul className="mt-3 grid max-h-80 grid-cols-1 content-start gap-2 overflow-y-auto p-1 sm:grid-cols-2 lg:max-h-none lg:min-h-80 lg:flex-1 lg:basis-0">
                   {results.map((city) => {
                     const selected = city.id === selectedId;
                     return (
@@ -269,7 +364,7 @@ export function USMapExplorer({ onSubscribe }) {
                             selected ? 'border-tomato bg-tomato-light/40' : 'border-transparent bg-cream hover:border-sand-dark'
                           }`}
                         >
-                          <span className={`h-3 w-3 shrink-0 rounded-full ${STATUS_DOT[city.status]}`} aria-hidden="true" />
+                          <span className={`h-3 w-3 shrink-0 rounded-full ${selected ? 'bg-tomato' : 'bg-leaf'}`} aria-hidden="true" />
                           <span className="min-w-0 flex-1">
                             <span className="block truncate text-sm font-semibold text-ink">
                               <Highlight text={`${city.name}, ${city.state}`} query={highlightQuery} />
@@ -278,7 +373,6 @@ export function USMapExplorer({ onSubscribe }) {
                               <Highlight text={city.theme} query={highlightQuery} />
                             </span>
                           </span>
-                          <span className="shrink-0 text-xs font-medium text-ink-soft">{city.releaseMonth.replace(/(\w{3})\w* /, '$1 ')}</span>
                         </button>
                       </li>
                     );

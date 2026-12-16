@@ -307,7 +307,7 @@ const RAW_CITIES = [
     coords: [-82.5515, 35.5951],
     cuisines: ['Sweets & Treats', 'Spice & Heat'],
     theme: 'Blue Ridge Harvest',
-    blurb: 'Appalachian honey, craft ferments, river-forged metalwork and the string-band music you hear on porches all over the Blue Ridge.',
+    blurb: 'Appalachian biscuits, a thriving pottery and craft scene, and the string-band music you hear on porches all over the Blue Ridge.',
     skyline: 'mountains',
     items: [
       ['Sourwood Honey, 9 oz', 'Pisgah Hollow Apiary', 18, 'food', 'honey'],
@@ -836,7 +836,7 @@ const RAW_CITIES = [
     coords: [-111.891, 40.7608],
     cuisines: ['Sweets & Treats', 'Spice & Heat'],
     theme: 'Fry Sauce & Beehive Honey',
-    blurb: 'The Beehive State’s honey, the pink fry sauce locals put on everything and quilting traditions passed down for generations.',
+    blurb: 'The Beehive State’s honey, the pink fry sauce locals put on everything and the Wasatch Mountains rising right behind downtown.',
     items: [
       ['Utah Fry Sauce', 'Sugar House Sauce Co.', 9, 'food'],
       ['Beehive State Raw Honey', 'Wasatch Apiary', 15, 'food', 'honey'],
@@ -914,7 +914,7 @@ const RAW_CITIES = [
     coords: [-122.6784, 45.5152],
     cuisines: ['Coffee & Tea', 'Sweets & Treats'],
     theme: 'Rain, Roast & Rose',
-    blurb: 'Marionberries, Willamette Valley hazelnuts, artisanal ramen and serious coffee. This box celebrates the makers who keep Portland cozy and caffeinated.',
+    blurb: 'Marionberries, Willamette Valley hazelnuts and a coffee roaster on nearly every block, in a city famous for keeping its shops independent.',
     skyline: 'bridges',
     items: [
       ['Single-Origin Coffee, 12 oz', 'Ferncliff Roasting Co.', 22, 'food', 'coffee', 'Washed Ethiopian beans roasted in 15-pound batches.'],
@@ -1037,22 +1037,6 @@ const RAW_CITIES = [
   },
 ];
 
-/**
- * Release schedule: Marlowby launched in January 2025 and features one city per month.
- * Order here determines each city's release month and whether it's past, current, or upcoming.
- * 24 cities have shipped through December 2026, which matches the "24 cities explored" metric on the page.
- */
-const SCHEDULE = [
-  'kansas-city', 'chicago', 'new-orleans', 'boston', 'austin', 'seattle', 'nashville', 'philadelphia',
-  'denver', 'miami', 'minneapolis', 'new-york', 'san-francisco', 'savannah', 'detroit', 'baltimore',
-  'phoenix', 'burlington', 'memphis', 'los-angeles', 'providence', 'salt-lake-city', 'asheville',
-  'portland-or', // ← December 2026: the current box
-  'santa-fe', 'charleston', 'honolulu', 'milwaukee', 'washington-dc', 'houston', 'portland-me',
-  'cincinnati', 'boise', 'atlanta', 'san-antonio', 'pittsburgh', 'new-haven', 'anchorage',
-];
-const CURRENT_INDEX = SCHEDULE.indexOf('portland-or');
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-
 /** Illustration style + colors for each region, used by <CityArt> unless a city defines its own. */
 const REGION_ART = {
   northeast: { skyline: 'harbor', palette: { skyTop: '#A9C3D0', skyBottom: '#F2ECE4', sun: '#FFF6E5', far: '#7E9BA8', near: '#2D4552', accent: '#CF2A2A', building: '#2D4552' } },
@@ -1072,16 +1056,10 @@ const DEFAULT_ICON = { food: 'food', art: 'craft', wellness: 'bath' };
 
 /** Expands a compact raw entry into the full object the components use. */
 function buildCity(raw) {
-  const index = SCHEDULE.indexOf(raw.id);
-  const monthNumber = index % 12;
-  const year = 2025 + Math.floor(index / 12);
   const art = REGION_ART[raw.region];
 
   return {
     ...raw,
-    releaseMonth: `${MONTHS[monthNumber]} ${year}`,
-    releaseIndex: index,
-    status: index < CURRENT_INDEX ? 'past' : index === CURRENT_INDEX ? 'current' : 'upcoming',
     skyline: raw.skyline ?? art.skyline,
     palette: CITY_PALETTES[raw.id] ?? art.palette,
     items: raw.items.map(([name, maker, value, category, icon, note]) => ({
@@ -1095,11 +1073,11 @@ function buildCity(raw) {
   };
 }
 
-/** All cities, sorted by release date. */
-export const cities = RAW_CITIES.map(buildCity).sort((a, b) => a.releaseIndex - b.releaseIndex);
+/** All cities, A to Z. Every city's box is available to order at any time. */
+export const cities = RAW_CITIES.map(buildCity).sort((a, b) => a.name.localeCompare(b.name));
 
-/** The box shipping right now. */
-export const featuredCity = cities.find((city) => city.status === 'current');
+/** The box shown in the hero and selected on the map when the page loads. */
+export const featuredCity = cities.find((city) => city.id === 'portland-or');
 
 export function getCity(id) {
   return cities.find((city) => city.id === id);

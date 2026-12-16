@@ -1,4 +1,5 @@
 import { cities } from '../data/citiesData.js';
+import { spotType, spotsFor } from './spots.js';
 import { sanitizeText } from './validation.js';
 
 /**
@@ -12,7 +13,7 @@ export function normalize(text) {
     .replace(/[̀-ͯ]/g, '');
 }
 
-/** Every piece of text a city can be found by: name, state, region, cuisine, theme, products and makers. */
+/** Every piece of text a city can be found by: name, state, region, cuisine, theme and its real local businesses. */
 function searchableText(city) {
   return normalize(
     [
@@ -22,9 +23,7 @@ function searchableText(city) {
       city.subregion,
       city.theme,
       ...city.cuisines,
-      ...city.items.flatMap((item) => [item.name, item.maker]),
-      city.maker.business,
-      city.maker.founder,
+      ...spotsFor(city.id).flatMap((spot) => [spot.name, spotType(spot), ...spot.cuisine]),
     ].join(' | '),
   );
 }

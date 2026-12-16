@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Accessibility, ArrowRight, AtSign, CircleCheck, Mail } from 'lucide-react';
+import { ArrowRight, AtSign, CircleCheck, Mail } from 'lucide-react';
 import { sanitizeText, validateEmail } from '../lib/validation.js';
 import { NAV_LINKS } from './Navbar.jsx';
 import { Logo } from './ui/Logo.jsx';
@@ -11,8 +11,8 @@ const SOCIAL_LINKS = [
 ];
 
 /**
- * Footer with a validated newsletter form ("Guess Next Month's City"), quick links,
- * an accessibility statement, and social links.
+ * Footer with a validated newsletter form ("Suggest Our Next City"), quick links,
+ * and social links.
  * @param {{ onSubscribe: () => void }} props
  */
 export function Footer({ onSubscribe }) {
@@ -24,25 +24,13 @@ export function Footer({ onSubscribe }) {
 
       <div className="mx-auto max-w-7xl px-4 pt-16 pb-10 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.6fr]">
-          {/* Brand + accessibility statement */}
+          {/* Brand */}
           <div>
             <Logo inverted />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/80">
               Explore your city, one box at a time. Local goods from independent U.S. makers, delivered monthly.
             </p>
 
-            <details className="group mt-6 max-w-xs rounded-2xl border border-cream/20 p-4 text-sm">
-              <summary className="flex cursor-pointer list-none items-center gap-2 font-semibold text-cream [&::-webkit-details-marker]:hidden">
-                <Accessibility className="h-5 w-5 shrink-0 text-sunny" aria-hidden="true" />
-                Accessibility Statement
-                <span className="ml-auto rounded-full bg-cream/10 px-2 py-0.5 text-xs">WCAG 2.1 AA</span>
-              </summary>
-              <p className="mt-3 leading-relaxed text-cream/80">
-                Marlowby is designed to meet WCAG 2.1 Level AA. The site supports full keyboard navigation, screen
-                readers, reduced-motion preferences and high-contrast text. If anything gets in your way, email{' '}
-                <span className="font-semibold text-cream">access@marlowby.com</span> and we’ll fix it.
-              </p>
-            </details>
           </div>
 
           {/* Quick links */}
@@ -98,9 +86,9 @@ export function Footer({ onSubscribe }) {
         <div className="mt-14 flex flex-col gap-3 border-t border-cream/15 pt-8 text-xs text-cream/75 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Marlowby. All rights reserved.</p>
           <p>
-            Marlowby is a concept brand created for a web design competition. Box makers, products and quotes are
-            illustrative. “Local spots to try” are real independent businesses from OpenStreetMap, shown as
-            recommendations only.
+            Marlowby is a concept brand created for a web design competition. The businesses shown in each city
+            box are real independent businesses listed on OpenStreetMap. They aren’t affiliated with Marlowby and
+            haven’t endorsed this project.
           </p>
         </div>
       </div>
@@ -108,7 +96,7 @@ export function Footer({ onSubscribe }) {
   );
 }
 
-/** "Guess Next Month's City" newsletter signup with inline validation. */
+/** "Suggest Our Next City" newsletter signup with inline validation. */
 function NewsletterForm() {
   const [email, setEmail] = useState('');
   const [guess, setGuess] = useState('');
@@ -128,9 +116,9 @@ function NewsletterForm() {
 
   return (
     <div>
-      <h3 className="text-xs font-bold tracking-[0.18em] text-sunny uppercase">Guess Next Month’s City</h3>
+      <h3 className="text-xs font-bold tracking-[0.18em] text-sunny uppercase">Suggest Our Next City</h3>
       <p className="mt-4 text-sm leading-relaxed text-cream/80">
-        Get city reveals, maker stories and members-only offers. Guess correctly and you’ll be entered to win a free box.
+        Get local business spotlights, new-city news and members-only offers. Tell us where we should go next.
       </p>
 
       {submitted ? (
@@ -138,15 +126,15 @@ function NewsletterForm() {
           <CircleCheck className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
           <span>
             You’re on the list!{' '}
-            {submitted.guess ? `We’ve logged your guess: “${submitted.guess}”. ` : ''}
-            Watch your inbox at <strong className="break-all">{submitted.email}</strong> for the reveal on the 1st.
+            {submitted.guess ? `Thanks for suggesting “${submitted.guess}”. ` : ''}
+            Watch your inbox at <strong className="break-all">{submitted.email}</strong> for local business spotlights and new-city news.
           </span>
         </p>
       ) : (
         <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-3">
           <div>
             <label htmlFor="newsletter-guess" className="block text-sm font-semibold text-cream">
-              Your city guess <span className="font-normal text-cream/75">(optional)</span>
+              City you’d like us to add <span className="font-normal text-cream/75">(optional)</span>
             </label>
             <input
               id="newsletter-guess"
@@ -154,7 +142,7 @@ function NewsletterForm() {
               value={guess}
               onChange={(event) => setGuess(event.target.value)}
               maxLength={40}
-              placeholder="e.g. Savannah, GA"
+              placeholder="e.g. Tucson, AZ"
               className="mt-1.5 w-full rounded-xl border-2 border-cream/25 bg-cream/10 px-4 py-3 text-base text-cream placeholder:text-cream/60 focus:border-cream focus:outline-none"
             />
           </div>

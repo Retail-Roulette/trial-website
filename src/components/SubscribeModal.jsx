@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, CircleCheck, Lock, PartyPopper } from 'lucide-react';
-import { featuredCity } from '../data/citiesData.js';
+import { cities, featuredCity, getCity } from '../data/citiesData.js';
 import { billingCycles, plans } from '../data/plans.js';
 import { formatPrice, getQuote } from '../lib/pricing.js';
 import { sanitizeText, validateEmail, validateName, validateZip } from '../lib/validation.js';
@@ -33,9 +33,12 @@ function createOrderNumber() {
  * Sign-up / checkout dialog. It has two states: the form, then a confirmation screen.
  * No real payment happens: the "submit" is simulated so the site works without a backend.
  *
- * @param {{ initialPlanId: string, initialCycleId: string, onClose: () => void }} props
+ * @param {{ initialPlanId: string, initialCycleId: string, initialCityId?: string, onClose: () => void }} props
  */
-export function SubscribeModal({ initialPlanId, initialCycleId, onClose }) {
+export function SubscribeModal({ initialPlanId, initialCycleId, initialCityId, onClose }) {
+  // Every city box is available, so the shopper picks which one arrives first.
+  const [cityId, setCityId] = useState(getCity(initialCityId)?.id ?? featuredCity.id);
+  const city = getCity(cityId);
   const [planId, setPlanId] = useState(initialPlanId);
   const [cycleId, setCycleId] = useState(initialCycleId);
   const [values, setValues] = useState({ name: '', email: '', zip: '' });
@@ -99,6 +102,7 @@ export function SubscribeModal({ initialPlanId, initialCycleId, onClose }) {
         email: sanitizeText(values.email, 254),
         zip: sanitizeText(values.zip, 10),
         quote,
+        city,
       });
       setStatus('success');
     }, 900);
@@ -190,7 +194,25 @@ export function SubscribeModal({ initialPlanId, initialCycleId, onClose }) {
               </p>
             )}
 
-            <div className="mt-6 space-y-4">
+            <div className="mt-6">
+              <label htmlFor="field-city" className="block text-sm font-bold text-ink">
+                {quote.plan.recurring ? 'First box city' : 'Box city'}
+              </label>
+              <select
+                id="field-city"
+                value={cityId}
+                onChange={(event) => setCityId(event.target.value)}
+                className="mt-1.5 w-full rounded-xl border-2 border-sand-dark bg-white px-4 py-3 text-base text-ink focus:border-ink focus:outline-none"
+              >
+                {cities.map((option) => (
+                  <option key={option.id} value={option.id}>
+                    {option.name}, {option.state}: {option.theme}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="mt-4 space-y-4">
               {FIELDS.map((field) => {
                 const error = errors[field.name];
                 const errorId = `${field.name}-error`;
@@ -238,8 +260,11 @@ export function SubscribeModal({ initialPlanId, initialCycleId, onClose }) {
             <OrderLines quote={quote} />
 
             <p className="mt-4 text-xs leading-relaxed text-ink-soft">
-              Your first box: <strong className="text-ink">{featuredCity.name}, {featuredCity.state}</strong>, shipping
-              within 5 business days.
+              {quote.plan.recurring ? 'Your first box' : 'Your box'}:{' '}
+              <strong className="text-ink">
+                {city.name}, {city.state}
+              </strong>
+              , shipping within 5 business days.{quote.plan.recurring && ' Pick any city for the months after.'}
             </p>
 
             <button
@@ -324,9 +349,9 @@ function Confirmation({ order, headingRef, onClose }) {
         </div>
         <OrderLines quote={order.quote} />
         <p className="mt-4 border-t border-sand-dark pt-4 text-sm text-ink-soft">
-          Shipping to ZIP <strong className="text-ink">{order.zip}</strong>. Your first box,{' '}
+          Shipping to ZIP <strong className="text-ink">{order.zip}</strong>. Your box,{' '}
           <strong className="text-ink">
-            {featuredCity.name}: “{featuredCity.theme}”
+            {order.city.name}: “{order.city.theme}”
           </strong>
           , ships within 5 business days.
         </p>

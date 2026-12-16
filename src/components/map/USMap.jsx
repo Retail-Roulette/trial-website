@@ -1,8 +1,7 @@
-import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { geoAlbersUsa, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import us from 'us-atlas/states-albers-10m.json';
-import { HUB } from '../../data/citiesData.js';
 
 /*
  * ───────── Geography setup (runs once, when this file first loads) ─────────
@@ -32,7 +31,10 @@ const INSETS = [
   return { label, x: x0 - pad, y: y0 - pad - 12, width: x1 - x0 + pad * 2, height: y1 - y0 + pad * 2 + 12 };
 });
 
-export const HUB_POINT = projection(HUB.coords);
+/** True if a [lon, lat] lands on this map (the lower 48, Alaska or Hawaii). Puerto Rico, for example, doesn't. */
+export function isOnMap(coords) {
+  return projection(coords) != null;
+}
 
 /** Projects a city's [lon, lat] into map [x, y]. */
 export function projectCity(city) {
@@ -66,11 +68,8 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const PIN_STYLES = {
-  past: { fill: '#0F7A43', stroke: '#FFFFFF' },
-  current: { fill: '#CF2A2A', stroke: '#FFFFFF' },
-  upcoming: { fill: '#FFFFFF', stroke: '#1C1917' },
-};
+/** Every city box is available, so pins share one color; the selected city turns red. */
+const PIN_FILL = { available: '#0F7A43', selected: '#CF2A2A' };
 
 /** The state shapes never change, so memo() stops them re-rendering while the van moves. */
 const StatesLayer = memo(function StatesLayer({ activeStateName }) {
@@ -127,9 +126,10 @@ function DeliveryVan() {
  * @param {Set<string>} props.matchingIds  cities that pass the current search/filters (others are dimmed)
  * @param {object} props.selectedCity
  * @param {(id: string) => void} props.onSelect
+ * @param {{ coords: [number, number], label: string }} props.origin  where every trip starts (the hub or the visitor's ZIP)
  * @param {boolean} props.started          false until the map scrolls into view, so the first trip is seen
  */
-export function USMap({ cities, matchingIds, selectedCity, onSelect, started }) {
+export function USMap({ cities, matchingIds, selectedCity, onSelect, origin, started }) {
   const [trip, setTrip] = useState(null); // { d, to, key }
   const [phase, setPhase] = useState('parked'); // 'parked' | 'driving' | 'arrived'
   const [labelId, setLabelId] = useState(null); // pin under the mouse or keyboard focus
@@ -138,23 +138,28 @@ export function USMap({ cities, matchingIds, selectedCity, onSelect, started }) 
   const routeRef = useRef(null);
   const shadowRef = useRef(null);
   const vanRef = useRef(null);
-  const vanPosition = useRef(HUB_POINT);
   const pinRefs = useRef({});
+  const originPoint = useMemo(() => projection(origin.coords), [origin]);
 
-  // Park the van at the hub on first render.
+  // Park the van at the starting point until the first trip begins.
   useLayoutEffect(() => {
-    vanRef.current?.setAttribute('transform', `translate(${HUB_POINT[0]} ${HUB_POINT[1]})`);
-  }, []);
+    if (!started) vanRef.current?.setAttribute('transform', `translate(${originPoint[0]} ${originPoint[1]})`);
+  }, [originPoint, started]);
 
-  // A new selection starts a new trip from wherever the van is right now, even mid-route.
+  // Every trip runs from the starting point to the selected box city. Changing either one starts a new trip.
   useEffect(() => {
     if (!started) return;
-    const from = vanPosition.current;
     const to = projectCity(selectedCity);
-    if (Math.hypot(to[0] - from[0], to[1] - from[1]) < 1) return;
-    setTrip({ d: buildArc(from, to), to, key: `${selectedCity.id}-${Date.now()}` });
+    if (Math.hypot(to[0] - originPoint[0], to[1] - originPoint[1]) < 1) {
+      // Starting in the box's own city: nothing to drive, so park the van on the pin.
+      vanRef.current?.setAttribute('transform', `translate(${to[0]} ${to[1]})`);
+      setTrip(null);
+      setPhase('arrived');
+      return;
+    }
+    setTrip({ d: buildArc(originPoint, to), to, key: `${selectedCity.id}-${originPoint.join(',')}-${Date.now()}` });
     setPhase('driving');
-  }, [selectedCity, started]);
+  }, [selectedCity, originPoint, started]);
 
   // Animate the van and the trail whenever a new trip begins.
   useEffect(() => {
@@ -179,7 +184,6 @@ export function USMap({ cities, matchingIds, selectedCity, onSelect, started }) 
       const angle = (Math.atan2(by - ay, bx - ax) * 180) / Math.PI;
 
       van.setAttribute('transform', `translate(${point.x.toFixed(2)} ${point.y.toFixed(2)}) rotate(${angle.toFixed(1)})`);
-      vanPosition.current = [point.x, point.y];
       const offset = `${total * (1 - progress)}`;
       path.style.strokeDashoffset = offset;
       shadow.style.strokeDashoffset = offset;
@@ -210,7 +214,7 @@ export function USMap({ cities, matchingIds, selectedCity, onSelect, started }) 
   const focusable = cities.filter((city) => matchingIds.has(city.id));
   const rovingId = focusable.some((city) => city.id === focusId) ? focusId : focusable[0]?.id;
 
-  /** Arrow keys move focus between pins (in release order); Enter or Space selects. */
+  /** Arrow keys move focus between pins (A to Z); Enter or Space selects. */
   function handlePinKeyDown(event, city) {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
@@ -265,7 +269,6 @@ export function USMap({ cities, matchingIds, selectedCity, onSelect, started }) 
           const [x, y] = projectCity(city);
           const isMatch = matchingIds.has(city.id);
           const isSelected = city.id === selectedCity.id;
-          const style = PIN_STYLES[city.status];
           return (
             <g
               key={city.id}
@@ -275,7 +278,7 @@ export function USMap({ cities, matchingIds, selectedCity, onSelect, started }) 
               className="map-pin"
               role="button"
               tabIndex={city.id === rovingId ? 0 : -1}
-              aria-label={`${city.name}, ${city.state}: ${city.theme}, ${city.releaseMonth}`}
+              aria-label={`${city.name}, ${city.state}: ${city.theme}`}
               aria-pressed={isSelected}
               transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}
               opacity={isMatch ? 1 : 0.22}
@@ -294,9 +297,9 @@ export function USMap({ cities, matchingIds, selectedCity, onSelect, started }) 
               <circle
                 className="pin-dot"
                 r={isSelected ? 7 : 5.5}
-                fill={style.fill}
-                stroke={style.stroke}
-                strokeWidth={city.status === 'upcoming' ? 1.6 : 1.8}
+                fill={isSelected ? PIN_FILL.selected : PIN_FILL.available}
+                stroke="#FFFFFF"
+                strokeWidth={1.8}
               />
             </g>
           );
@@ -309,6 +312,25 @@ export function USMap({ cities, matchingIds, selectedCity, onSelect, started }) 
           <circle className="beacon-ring" r="8" fill="none" stroke="#CF2A2A" strokeWidth="2.5" />
         </g>
       )}
+
+      {/* Starting point: a small house marker with its label */}
+      <g aria-hidden="true" pointerEvents="none" transform={`translate(${originPoint[0]} ${originPoint[1]})`}>
+        <circle r="9" fill="#FFC93C" stroke="#1C1917" strokeWidth="2" />
+        <path d="M-4.5 1 L0 -3.5 L4.5 1 M-3 0 V4 H3 V0" fill="none" stroke="#1C1917" strokeWidth="1.6" strokeLinejoin="round" />
+        <text
+          y="22"
+          textAnchor="middle"
+          fontSize="13"
+          fontWeight="700"
+          fill="#1C1917"
+          stroke="#FAF8F5"
+          strokeWidth="4"
+          paintOrder="stroke"
+          strokeLinejoin="round"
+        >
+          {origin.label}
+        </text>
+      </g>
 
       {/* The van. Its transform is set by the animation loop, not by React. */}
       <g ref={vanRef} aria-hidden="true" pointerEvents="none">

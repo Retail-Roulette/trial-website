@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { ArrowRight, Eye, MapPin } from 'lucide-react';
-import { boxValue, cities, featuredCity } from '../data/citiesData.js';
+import { ArrowRight, Eye, MapPin, Palette, UtensilsCrossed } from 'lucide-react';
+import { cities, featuredCity } from '../data/citiesData.js';
 import { formatPrice, getPlan } from '../lib/pricing.js';
-import { CityArt } from './ui/CityArt.jsx';
+import { isWebLink, prettify, spotType, spotsFor, totalSpots } from '../lib/spots.js';
+import { CityPhoto } from './ui/CityPhoto.jsx';
 import { CountUp } from './ui/CountUp.jsx';
-import { ItemIcon } from './ui/ItemIcon.jsx';
 import { Marker } from './ui/Marker.jsx';
 import { Reveal } from './ui/Reveal.jsx';
 import { ScrollDraw } from './ui/ScrollDraw.jsx';
@@ -13,14 +13,12 @@ import { Shape } from './ui/Shapes.jsx';
 /** Quick facts under the headline; each number counts up from 0 on load. */
 const STATS = [
   { value: cities.length, suffix: '', label: 'U.S. cities on the map', color: 'bg-tomato text-white' },
-  { value: cities.reduce((total, city) => total + city.items.length, 0), suffix: '', label: 'local goods curated', color: 'bg-leaf text-white' },
+  { value: totalSpots, suffix: '', label: 'local businesses featured', color: 'bg-leaf text-white' },
   { value: 5, suffix: '%', label: 'of every box given back', color: 'bg-sunny text-ink' },
 ];
 
 /** Hero: the page's only <h1>, the core value proposition, and two clear calls to action. */
 export function Hero() {
-  const month = featuredCity.releaseMonth.split(' ')[0];
-
   return (
     <section id="top" aria-labelledby="hero-heading" className="bg-dots relative overflow-hidden bg-cream">
       {/* Playful geometric accents */}
@@ -39,7 +37,7 @@ export function Hero() {
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-sunny" />
               </span>
               <MapPin className="h-4 w-4 text-sunny" aria-hidden="true" />
-              Now shipping: {featuredCity.name}, {featuredCity.state} · {month} box
+              All 38 city boxes available now
             </p>
           </Reveal>
 
@@ -54,8 +52,8 @@ export function Hero() {
 
           <Reveal delay={160}>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl">
-              Marlowby is a monthly subscription box that spotlights a different U.S. city every month. We partner
-              with its independent roasters, potters, printmakers and cooks, then deliver their best work to your
+              Marlowby is a subscription box of local goods from 38 U.S. cities. Order any city, any time, or
+              subscribe and explore a new one every month. We partner with independent roasters, potters, printmakers and cooks, then deliver their best work to your
               door with a guide to the neighborhoods behind it.
             </p>
           </Reveal>
@@ -109,15 +107,27 @@ export function Hero() {
   );
 }
 
+/** Picks a random city that has real businesses saved, once per page load. */
+function pickRandomCity() {
+  const withSpots = cities.filter((city) => spotsFor(city.id).length > 0);
+  return withSpots[Math.floor(Math.random() * withSpots.length)] ?? featuredCity;
+}
+
 /**
- * The "Current Spotlight Box" showcase. Four curated items with maker tags and retail values;
- * selecting an item reveals the maker's note about it.
+ * The "Featured Box" showcase: a random city each visit, listing four real local businesses
+ * from that city's box. Selecting one shows its address and website.
  */
 function SpotlightCard() {
-  const city = featuredCity;
-  const items = city.items.slice(0, 4);
+  const [city] = useState(pickRandomCity);
+  const allSpots = spotsFor(city.id);
+  // Two food spots and two culture spots when available, so the card shows the box's range.
+  const spots = [
+    ...allSpots.filter((spot) => spot.group !== 'culture').slice(0, 2),
+    ...allSpots.filter((spot) => spot.group === 'culture').slice(0, 2),
+  ];
   const [selected, setSelected] = useState(0);
   const explorerPrice = getPlan('explorer').basePrice;
+  const active = spots[selected];
 
   return (
     <div className="relative mx-auto w-full max-w-md">
@@ -130,25 +140,24 @@ function SpotlightCard() {
         aria-labelledby="spotlight-title"
       >
         <div className="relative">
-          <CityArt city={city} className="aspect-[16/9] w-full" />
+          <CityPhoto city={city} className="aspect-[16/9] w-full" eager />
           <p className="absolute top-3 right-3 animate-float rounded-full bg-sunny px-3 py-1.5 text-xs font-extrabold text-ink shadow-md">
-            {formatPrice(boxValue(city))} retail value
+            {allSpots.length} local businesses
           </p>
         </div>
 
         <div className="p-5 sm:p-6">
-          <p className="text-xs font-extrabold tracking-[0.18em] text-tomato-dark uppercase">
-            Current Spotlight Box · {city.releaseMonth}
-          </p>
+          <p className="text-xs font-extrabold tracking-[0.18em] text-tomato-dark uppercase">Featured Box</p>
           <p id="spotlight-title" className="mt-1 font-display text-2xl font-bold text-ink">
             {city.name}, {city.state}: “{city.theme}”
           </p>
 
-          <ul className="mt-4 space-y-2" aria-label={`Four of the items inside the ${city.name} box`}>
-            {items.map((item, index) => {
+          <ul className="mt-4 space-y-2" aria-label={`Businesses featured in the ${city.name} box`}>
+            {spots.map((spot, index) => {
               const isSelected = index === selected;
+              const Icon = spot.group === 'culture' ? Palette : UtensilsCrossed;
               return (
-                <li key={item.name}>
+                <li key={spot.osmUrl}>
                   <button
                     type="button"
                     onClick={() => setSelected(index)}
@@ -162,28 +171,46 @@ function SpotlightCard() {
                         isSelected ? 'bg-tomato text-white' : 'bg-tomato-light text-tomato-dark'
                       }`}
                     >
-                      <ItemIcon icon={item.icon} />
+                      <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-bold text-ink">{item.name}</span>
+                      <span className="block truncate text-sm font-bold text-ink">{spot.name}</span>
                       <span className="mt-0.5 inline-block max-w-full truncate rounded-full bg-leaf-light px-2 py-0.5 text-xs font-semibold text-leaf-dark">
-                        {item.maker}
+                        {spotType(spot)}
                       </span>
                     </span>
-                    <span className="shrink-0 text-sm font-bold text-ink tabular-nums">{formatPrice(item.value)}</span>
                   </button>
                 </li>
               );
             })}
           </ul>
 
-          {/* aria-live announces the note when a different item is selected */}
-          <p className="mt-3 min-h-10 text-sm leading-relaxed text-ink-soft" aria-live="polite">
-            <span className="font-bold text-ink">Maker’s note:</span> {items[selected].note}
-          </p>
+          {/* aria-live announces the details when a different business is selected */}
+          {active && (
+            <p className="mt-3 min-h-10 text-sm leading-relaxed text-ink-soft" aria-live="polite">
+              <span className="font-bold text-ink">{active.name}:</span> {spotType(active)}
+              {active.cuisine.length > 0 && ` · ${active.cuisine.map(prettify).join(', ')}`}
+              {active.address && ` · ${active.address}`}
+              {isWebLink(active.website) && (
+                <>
+                  {' · '}
+                  <a
+                    href={active.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-tomato-dark underline underline-offset-2"
+                  >
+                    Website<span className="sr-only"> for {active.name} (opens in a new tab)</span>
+                  </a>
+                </>
+              )}
+            </p>
+          )}
 
           <div className="mt-4 flex items-center justify-between gap-3 border-t-2 border-dashed border-sand-dark pt-4 text-sm">
-            <span className="text-ink-soft">+ {city.items.length - items.length} more, a neighborhood guide &amp; playlist</span>
+            <a href="#explore" className="font-semibold text-ink-soft underline-offset-4 hover:text-ink hover:underline">
+              See all {allSpots.length} on the map
+            </a>
             <span className="shrink-0 font-bold text-tomato-dark">From {formatPrice(explorerPrice)}/box</span>
           </div>
         </div>
