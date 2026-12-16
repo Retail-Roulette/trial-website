@@ -16,7 +16,7 @@ const STEPS = [
     icon: MapPinned,
     title: 'We Curate a U.S. City',
     description:
-      'Our team partners directly with independent makers, roasters and artists in one spotlight city and pays them fairly for every piece.',
+      'Each box spotlights independent makers, roasters and artists from one city. In the Marlowby business concept, makers would be partners paid fairly for every piece.',
     badge: '#0F7A43',
   },
   {

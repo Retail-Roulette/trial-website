@@ -33,7 +33,7 @@ export const plans = [
       '5–7 full-size local goods',
       'Neighborhood guide + city playlist',
       'Free shipping, always',
-      'Member perk: 10% off at partner shops',
+      'Member perk: 10% off at featured shops',
       'Skip or cancel anytime',
     ],
   },

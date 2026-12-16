@@ -69,6 +69,9 @@ export const prettify = (text) => {
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
 };
 
+/** Cuisine tags in title case: "latin american" -> "Latin American", "tex-mex" -> "Tex-Mex". */
+export const cuisineLabel = (text) => text.replace(/_/g, ' ').replace(/(^|[\s-])(\p{L})/gu, (_, gap, letter) => gap + letter.toUpperCase());
+
 /** The real businesses saved for a city (food first, then culture). */
 export const spotsFor = (cityId) => localSpots.spots?.[cityId] ?? [];
 

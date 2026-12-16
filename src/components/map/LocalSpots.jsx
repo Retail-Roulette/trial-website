@@ -1,5 +1,5 @@
 import { ExternalLink, MapPin, Palette, UtensilsCrossed } from 'lucide-react';
-import { isWebLink, prettify, spotType, spotsFor } from '../../lib/spots.js';
+import { cuisineLabel, isWebLink, spotType, spotsFor } from '../../lib/spots.js';
 
 /** The two kinds of real places shown for each city, in display order. */
 const GROUPS = [
@@ -18,7 +18,7 @@ function SpotRow({ spot, icon: Icon }) {
         <p className="text-sm font-semibold break-words text-ink">{spot.name}</p>
         <p className="text-xs text-ink-soft">
           <span className="font-semibold text-leaf">{spotType(spot)}</span>
-          {spot.cuisine.length > 0 && ` · ${spot.cuisine.map(prettify).join(', ')}`}
+          {spot.cuisine.length > 0 && ` · ${spot.cuisine.map(cuisineLabel).join(', ')}`}
           {spot.address && ` · ${spot.address}`}
         </p>
       </div>

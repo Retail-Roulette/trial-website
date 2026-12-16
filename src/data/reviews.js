@@ -1,9 +1,11 @@
 /**
- * Real 5-star Google reviews for independent businesses featured in Marlowby city boxes.
- * Quotes were copied by hand from each business's Google Maps listing (cite Google Maps in Works Cited).
+ * Full 5-star customer reviews from Yelp for independent businesses featured in Marlowby city boxes.
+ * Quotes are copied word for word, and each card credits the reviewer (as their name appears on Yelp),
+ * the review date and Yelp as the source. Cite Yelp in Works Cited.
  * `cityId` links each business to its city in citiesData.js.
  */
-const googleMapsLink = (query) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+const yelpLink = (business, location) =>
+  `https://www.yelp.com/search?find_desc=${encodeURIComponent(business)}&find_loc=${encodeURIComponent(location)}`;
 
 export const reviews = [
   {
@@ -15,8 +17,11 @@ export const reviews = [
     rating: 5,
     quote:
       'The service was great! The owner is very friendly and attentive. I got a great deal on three beautiful outfits! Definitely recommend checking this shop out. It is unique and fun to look around.',
+    reviewer: 'Bell J.',
+    reviewerLocation: 'Portland, OR',
+    date: 'July 27, 2024',
     website: 'https://anansiafricandrums.com/',
-    mapsUrl: googleMapsLink('Anansi Beat, 3409 SE Belmont St, Portland, OR'),
+    sourceUrl: yelpLink('Anansi Beat', 'Portland, OR'),
   },
   {
     id: 'fujiya-hawaii',
@@ -27,8 +32,11 @@ export const reviews = [
     rating: 5,
     quote:
       'I love this place so much. The quality of the mochi is excellent and soft and fresh. I especially love the jumbo strawberry. The last time I had mochi delicious was in Japan. I wish they shipped in the US because I would send this to all my family and friends.',
+    reviewer: 'Marlee B.',
+    reviewerLocation: 'Oakley, CA',
+    date: 'December 10, 2026',
     website: 'https://www.fujiyahawaii.com/',
-    mapsUrl: googleMapsLink("Fujiya Hawai'i, 930 Hau'oli St, Honolulu, HI"),
+    sourceUrl: yelpLink('Fujiya Hawaii', 'Honolulu, HI'),
   },
   {
     id: 'aloy-thai',
@@ -39,8 +47,11 @@ export const reviews = [
     rating: 5,
     quote:
       'Go to place for takeout or dine in!! Panang curry, krapow basil, tom yum and pineapple fried rice to name a few favorites.',
+    reviewer: 'Emma H.',
+    reviewerLocation: 'Highlands Ranch, CO',
+    date: 'November 23, 2026',
     website: 'https://www.aloythai.com/thai-eatery/',
-    mapsUrl: googleMapsLink('Aloy Thai Eatery, 211 E 7th Ave, Denver, CO'),
+    sourceUrl: yelpLink('Aloy Thai Eatery', 'Denver, CO'),
   },
   {
     id: 'aladdin',
@@ -51,7 +62,10 @@ export const reviews = [
     rating: 5,
     quote:
       'Consistent, fresh, flavorful food, generous portions and a very friendly staff. Aladdin is always the right choice.',
+    reviewer: 'Doug W.',
+    reviewerLocation: 'Houston, TX',
+    date: 'November 16, 2026',
     website: 'https://aladdinshouston.com/',
-    mapsUrl: googleMapsLink('Aladdin Mediterranean Cuisine, 912 Westheimer Rd, Houston, TX'),
+    sourceUrl: yelpLink('Aladdin Mediterranean Cuisine', 'Houston, TX'),
   },
 ];

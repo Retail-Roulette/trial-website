@@ -1,4 +1,5 @@
 import { HeartHandshake, Leaf, Store } from 'lucide-react';
+import { totalSpots } from '../lib/spots.js';
 import { CountUp } from './ui/CountUp.jsx';
 import { Reveal } from './ui/Reveal.jsx';
 import { ScrollDraw } from './ui/ScrollDraw.jsx';
@@ -10,7 +11,7 @@ const PILLARS = [
     icon: Store,
     title: 'Keep Dollars on Main Street',
     description:
-      'We only partner with independent, locally owned businesses: no chains and no white-label goods. Makers set their own wholesale price, and we pay them within 15 days.',
+      'The plan: work only with independent, locally owned businesses, with no chains and no white-label goods. Makers would set their own wholesale price and be paid within 15 days.',
     tile: 'bg-sunny text-ink',
   },
   {
@@ -24,16 +25,17 @@ const PILLARS = [
     icon: HeartHandshake,
     title: '5% Back to Neighborhoods',
     description:
-      'Five percent of every box funds neighborhood arts programs and micro-grants for first-time small-business owners in that month’s city.',
+      'Our goal: five percent of every box would fund neighborhood arts programs and micro-grants for first-time small-business owners in that month’s city.',
     tile: 'bg-tomato text-white',
   },
 ];
 
 /** Impact metrics. Each number counts up from 0 when it scrolls into view. */
 const METRICS = [
-  { value: 120, format: (n) => `${Math.round(n)}+`, label: 'Small Businesses Partnered', color: 'text-tomato' },
+  // Real counts from the site's own data, plus the planned give-back (labeled as a goal, not a result).
+  { value: totalSpots, format: (n) => `${Math.round(n)}`, label: 'Local Businesses Featured', color: 'text-tomato' },
   { value: 38, format: (n) => `${Math.round(n)}`, label: 'U.S. City Boxes Available', color: 'text-leaf' },
-  { value: 45, format: (n) => `$${Math.round(n)}K+`, label: 'Reinvested in Local Communities', color: 'text-ink' },
+  { value: 5, format: (n) => `${Math.round(n)}%`, label: 'Of Each Box Pledged Back (Concept Goal)', color: 'text-ink' },
 ];
 
 export function AboutMission() {
@@ -102,6 +104,12 @@ export function AboutMission() {
             </Reveal>
           ))}
         </dl>
+
+        <p className="mx-auto mt-10 max-w-3xl text-center text-sm leading-relaxed text-white">
+          <strong>About this concept:</strong> Marlowby is a business concept created for a web design competition. The
+          founding story, maker payment terms and 5% give-back describe how the business is designed to work, not real
+          results. The businesses shown in each box are real, but they aren’t affiliated with Marlowby.
+        </p>
       </div>
     </section>
   );

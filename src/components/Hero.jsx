@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, Eye, MapPin, Palette, UtensilsCrossed } from 'lucide-react';
 import { cities, featuredCity } from '../data/citiesData.js';
 import { formatPrice, getPlan } from '../lib/pricing.js';
-import { isWebLink, prettify, spotType, spotsFor, totalSpots } from '../lib/spots.js';
+import { cuisineLabel, isWebLink, spotType, spotsFor, totalSpots } from '../lib/spots.js';
 import { CityPhoto } from './ui/CityPhoto.jsx';
 import { CountUp } from './ui/CountUp.jsx';
 import { Marker } from './ui/Marker.jsx';
@@ -53,8 +53,8 @@ export function Hero() {
           <Reveal delay={160}>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl">
               Marlowby is a subscription box of local goods from 38 U.S. cities. Order any city, any time, or
-              subscribe and explore a new one every month. We partner with independent roasters, potters, printmakers and cooks, then deliver their best work to your
-              door with a guide to the neighborhoods behind it.
+              subscribe and explore a new one every month. Each box spotlights independent roasters, potters, printmakers and cooks, with a guide to the neighborhoods
+              behind them.
             </p>
           </Reveal>
 
@@ -189,7 +189,7 @@ function SpotlightCard() {
           {active && (
             <p className="mt-3 min-h-10 text-sm leading-relaxed text-ink-soft" aria-live="polite">
               <span className="font-bold text-ink">{active.name}:</span> {spotType(active)}
-              {active.cuisine.length > 0 && ` · ${active.cuisine.map(prettify).join(', ')}`}
+              {active.cuisine.length > 0 && ` · ${active.cuisine.map(cuisineLabel).join(', ')}`}
               {active.address && ` · ${active.address}`}
               {isWebLink(active.website) && (
                 <>

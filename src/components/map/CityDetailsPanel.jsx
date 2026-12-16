@@ -1,4 +1,5 @@
 import { ArrowRight, MapPin } from 'lucide-react';
+import { REGIONS } from '../../data/citiesData.js';
 import { formatPrice, getPlan } from '../../lib/pricing.js';
 import { spotsFor } from '../../lib/spots.js';
 import { CityPhoto } from '../ui/CityPhoto.jsx';
@@ -34,7 +35,8 @@ export function CityDetailsPanel({ city, onSubscribe }) {
         <p className="flex flex-wrap items-center gap-x-2 text-sm font-bold tracking-wide text-tomato-dark uppercase">
           <span className="inline-flex items-center gap-1">
             <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-            {city.subregion}
+            {/* Same region names as the filter pills above the map */}
+            {REGIONS.find((region) => region.id === city.region)?.label ?? city.subregion}
           </span>
         </p>
         <h3 id="city-details-title" className="mt-1 font-display text-3xl font-semibold text-ink">

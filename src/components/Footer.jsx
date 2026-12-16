@@ -4,10 +4,11 @@ import { sanitizeText, validateEmail } from '../lib/validation.js';
 import { NAV_LINKS } from './Navbar.jsx';
 import { Logo } from './ui/Logo.jsx';
 
+/** Marlowby is a concept brand with no real accounts, so these are labeled as example links to each platform. */
 const SOCIAL_LINKS = [
-  { platform: 'Instagram', handle: '@marlowbybox', href: 'https://www.instagram.com/' },
-  { platform: 'TikTok', handle: '@marlowbybox', href: 'https://www.tiktok.com/' },
-  { platform: 'Pinterest', handle: '/marlowby', href: 'https://www.pinterest.com/' },
+  { platform: 'Instagram', href: 'https://www.instagram.com/' },
+  { platform: 'TikTok', href: 'https://www.tiktok.com/' },
+  { platform: 'Pinterest', href: 'https://www.pinterest.com/' },
 ];
 
 /**
@@ -68,7 +69,6 @@ export function Footer({ onSubscribe }) {
                   >
                     <AtSign className="h-4 w-4 text-sunny" aria-hidden="true" />
                     {social.platform}
-                    <span className="text-cream/70">{social.handle}</span>
                     <span className="sr-only">(opens in a new tab)</span>
                   </a>
                 </li>
@@ -78,6 +78,10 @@ export function Footer({ onSubscribe }) {
                 hello@marlowby.com
               </li>
             </ul>
+            <p className="mt-4 text-xs leading-relaxed text-cream/75">
+              Example links: Marlowby is a concept brand, so these open each platform’s homepage and the email address is
+              a sample.
+            </p>
           </div>
 
           <NewsletterForm />

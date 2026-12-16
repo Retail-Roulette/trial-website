@@ -35,7 +35,7 @@ const ACCENTS = [
   { avatar: 'bg-ink text-white', bar: 'bg-ink' },
 ];
 
-/** Real Google reviews for featured local businesses (section id stays #makers for the nav link). */
+/** Credited Yelp reviews of featured local businesses (section id stays #makers for the nav link). */
 export function MakerSpotlight() {
   return (
     <section id="makers" aria-labelledby="makers-heading" className="bg-dots-light on-dark relative overflow-hidden bg-leaf py-20 sm:py-28">
@@ -53,7 +53,7 @@ export function MakerSpotlight() {
               Loved by <span className="text-sunny">locals</span>
             </>
           }
-          description="Real 5-star reviews for a few of the independent businesses featured in our city boxes."
+          description="Real 5-star Yelp reviews for a few of the independent businesses featured in our city boxes, credited to each reviewer."
         />
 
         <div className="mt-14 grid gap-6 md:grid-cols-2">
@@ -98,8 +98,18 @@ export function MakerSpotlight() {
                   <Stars rating={review.rating} />
                   <blockquote className="relative mt-3 pl-7 text-lg leading-relaxed font-medium text-ink">
                     <Quote className="absolute -top-1 -left-1 h-6 w-6 text-tomato/30" aria-hidden="true" />
-                    <p>{review.quote}</p>
+                    <p>“{review.quote}”</p>
                   </blockquote>
+                  {/* Attribution: who said it and where it was published */}
+                  <p className="mt-3 pl-7 text-sm text-ink-soft">
+                    <span aria-hidden="true">— </span>
+                    <cite className="font-semibold text-ink not-italic">{review.reviewer}</cite>, {review.reviewerLocation} · Review on{' '}
+                    <a href={review.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline underline-offset-4">
+                      Yelp
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    , {review.date}
+                  </p>
                 </div>
 
                 <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t-2 border-dashed border-tomato/30 pt-4 text-sm font-semibold">
@@ -114,13 +124,13 @@ export function MakerSpotlight() {
                     <span className="sr-only">for {review.business} (opens in a new tab)</span>
                   </a>
                   <a
-                    href={review.mapsUrl}
+                    href={review.sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-leaf-dark underline-offset-4 hover:underline"
                   >
                     <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                    Read more on Google Maps
+                    More reviews on Yelp
                     <span className="sr-only">: {review.business} (opens in a new tab)</span>
                   </a>
                 </p>
